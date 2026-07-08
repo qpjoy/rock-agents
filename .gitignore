@@ -1,0 +1,6 @@
+node_modules/
+.env
+lessons/14-capstone/output-report.md
+*.log
+.DS_Store
+Thumbs.db

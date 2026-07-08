@@ -1,0 +1,34 @@
+{
+  "name": "rock-agents",
+  "version": "1.0.0",
+  "description": "🪨 Rock Agents — Agent 从零到 Master 修炼手册：基于 LangChain.js 1.x + LangGraph.js 的中文互动教程",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/doctor.js",
+    "lesson": "node scripts/run.js",
+    "site": "node scripts/serve-site.js"
+  },
+  "keywords": [
+    "agent",
+    "langchain",
+    "langgraph",
+    "llm",
+    "rag",
+    "tutorial",
+    "chinese"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^1.2.1",
+    "@langchain/langgraph": "^1.4.7",
+    "@langchain/openai": "^1.5.3",
+    "@langchain/textsplitters": "^1.0.1",
+    "dotenv": "^17.4.2",
+    "langchain": "^1.5.2",
+    "zod": "^4.4.3"
+  }
+}
