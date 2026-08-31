@@ -2,7 +2,7 @@
 // 分诊模式：先用 LLM 分类（结构化输出），再用条件边分流到不同专员节点。
 import { StateGraph, Annotation, START, END } from "@langchain/langgraph";
 import { z } from "zod";
-import { getModel } from "../../lib/llm.js";
+import { getModel, structured } from "../../lib/llm.js";
 import { banner, step, user, ai, tip, outro, dim, cyan, yellow } from "../../lib/pretty.js";
 
 banner("🚦", "第 10 课 · 条件路由：客服分诊台");
@@ -28,7 +28,8 @@ const Classification = z.object({
 });
 
 async function classify(state) {
-  const r = await model.withStructuredOutput(Classification).invoke(`请为这条客服消息分类：${state.input}`);
+  // 用 lib/llm.js 的兼容层，见第 03 课：不是所有服务商都支持 json_schema
+  const r = await structured(Classification, { temperature: 0 }).invoke(`请为这条客服消息分类：${state.input}`);
   console.log(cyan(`   🏷️ 分诊结果: category=${r.category}, urgency=${r.urgency}`));
   return { category: r.category, urgency: r.urgency };
 }

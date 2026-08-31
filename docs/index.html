@@ -13,6 +13,9 @@
     --s2: #fbbf24;  /* 阶段二 · 记忆与知识 */
     --s3: #38bdf8;  /* 阶段三 · LangGraph */
     --s4: #f472b6;  /* 阶段四 · 实战 */
+    --s5: #a78bfa;  /* 阶段五 · 中间件与护栏 */
+    --s6: #fb923c;  /* 阶段六 · RAG 进阶 */
+    --s7: #2dd4bf;  /* 阶段七 · 生产化 */
     --path: #2b3a55;
     --glow-alpha: .55;
     --code-bg: #0a1220;
@@ -24,6 +27,8 @@
       --bg: #f3f1ec; --bg-raise: #ffffff; --bg-panel: #faf8f4;
       --line: #ddd6c8; --ink: #22293a; --ink-dim: #5d6478; --ink-faint: #9aa0ae;
       --s1: #15803d; --s2: #b45309; --s3: #0369a1; --s4: #be185d;
+    --s5: #6d28d9; --s6: #c2410c; --s7: #0f766e;
+      --s5: #6d28d9; --s6: #c2410c; --s7: #0f766e;
       --path: #cfc8b8; --glow-alpha: .28; --code-bg: #edeae2;
     }
   }
@@ -31,12 +36,14 @@
     --bg: #0d1420; --bg-raise: #141d2e; --bg-panel: #101a29;
     --line: #24324a; --ink: #e7edf7; --ink-dim: #8fa0ba; --ink-faint: #5b6b85;
     --s1: #4ade80; --s2: #fbbf24; --s3: #38bdf8; --s4: #f472b6;
+    --s5: #a78bfa; --s6: #fb923c; --s7: #2dd4bf;
     --path: #2b3a55; --glow-alpha: .55; --code-bg: #0a1220;
   }
   :root[data-theme="light"] {
     --bg: #f3f1ec; --bg-raise: #ffffff; --bg-panel: #faf8f4;
     --line: #ddd6c8; --ink: #22293a; --ink-dim: #5d6478; --ink-faint: #9aa0ae;
     --s1: #15803d; --s2: #b45309; --s3: #0369a1; --s4: #be185d;
+    --s5: #6d28d9; --s6: #c2410c; --s7: #0f766e;
     --path: #cfc8b8; --glow-alpha: .28; --code-bg: #edeae2;
   }
 
@@ -55,7 +62,7 @@
   .progress { display: flex; align-items: center; gap: 10px; margin: 14px 0 22px; }
   .bar { flex: 1; max-width: 420px; height: 8px; border-radius: 99px; background: var(--bg-raise); border: 1px solid var(--line); overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0%; border-radius: 99px;
-    background: linear-gradient(90deg, var(--s1), var(--s2), var(--s3), var(--s4));
+    background: linear-gradient(90deg, var(--s1), var(--s2), var(--s3), var(--s4), var(--s5), var(--s6), var(--s7));
     transition: width .5s ease; }
   .progress b { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 
@@ -85,7 +92,7 @@
   .trail { fill: none; stroke: var(--path); stroke-width: 3.5; stroke-linecap: round; }
   .xlink { fill: none; stroke: var(--path); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: .8; }
   @media (prefers-reduced-motion: no-preference) {
-    .trail.animate { stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: draw 2.2s ease forwards; }
+    .trail.animate { stroke-dasharray: 5200; stroke-dashoffset: 5200; animation: draw 3s ease forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     .node.next circle.core { animation: pulse 2s ease-in-out infinite; }
     @keyframes pulse { 50% { stroke-width: 5; } }
@@ -124,22 +131,25 @@
 <div class="wrap">
   <header>
     <h1><span class="rock">🪨 Rock Agents</span> · Agent 修炼图谱</h1>
-    <p class="sub">从零到 Master：LangChain.js 1.x + LangGraph.js 中文实战教程 · 15 课</p>
+    <p class="sub">从零到 Master：LangChain.js 1.x + LangGraph.js 中文实战教程 · 25 课</p>
   </header>
 
   <div class="progress">
     <div class="bar"><i id="bar"></i></div>
-    <b id="count">0 / 15</b>
+    <b id="count">0 / 25</b>
   </div>
 
   <div class="layout">
     <div class="map">
-      <svg id="svg" viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" aria-label="课程知识图谱"></svg>
+      <svg id="svg" viewBox="0 -480 960 1100" xmlns="http://www.w3.org/2000/svg" aria-label="课程知识图谱"></svg>
       <div class="legend">
         <span><i style="background:var(--s1)"></i>阶段一 · 基础</span>
         <span><i style="background:var(--s2)"></i>阶段二 · 记忆与知识</span>
         <span><i style="background:var(--s3)"></i>阶段三 · LangGraph 编排</span>
         <span><i style="background:var(--s4)"></i>阶段四 · 实战</span>
+        <span><i style="background:var(--s5)"></i>阶段五 · 中间件与护栏</span>
+        <span><i style="background:var(--s6)"></i>阶段六 · RAG 进阶</span>
+        <span><i style="background:var(--s7)"></i>阶段七 · 生产化</span>
         <span style="margin-left:auto">╌╌ 知识依赖</span>
       </div>
     </div>
@@ -198,6 +208,36 @@ const LESSONS = [
   { id:"14", dir:"14-capstone", stage:4, emoji:"🎓", name:"毕业设计：深度研究助理", tag:"前 14 课大合体：Deep Research 迷你版",
     learn:["拟大纲→检索→撰写→审批→交付","确定性步骤用图，创造性步骤才交给模型","落盘前设审批关卡"],
     apis:["全部！"] },
+  { id:"15", dir:"15-middleware", stage:5, emoji:"🔌", name:"中间件：给 Agent 装插件", tag:"createAgent 的官方扩展点，洋葱模型",
+    learn:["六个钩子在生命周期的哪一环触发","wrapModelCall 手写成本仪表盘","context vs state：谁该装用户 ID"],
+    apis:["createMiddleware()","wrapModelCall","dynamicSystemPromptMiddleware","contextSchema"] },
+  { id:"16", dir:"16-guardrails", stage:5, emoji:"🛡️", name:"护栏与容错", tag:"脱敏、重试、降级、刹车，四道保险",
+    learn:["PII 四种策略 redact/mask/block/hash","顺序即语义：retry 要在 error 里面","exitBehavior: end 还是 error"],
+    apis:["piiMiddleware","toolRetryMiddleware","modelFallbackMiddleware","modelCallLimitMiddleware"] },
+  { id:"17", dir:"17-hitl-middleware", stage:5, emoji:"🚨", name:"官方版人机协作：运维值班室", tag:"一行中间件干掉第 11 课的手写审批图",
+    learn:["approve / edit / reject 三种决定","when 谓词：只拦真正危险的那一次","坑：edit 之后模型可能再试一次"],
+    apis:["humanInTheLoopMiddleware","interruptOn","Command({resume})"] },
+  { id:"18", dir:"18-long-term-memory", stage:5, emoji:"🐘", name:"长期记忆与上下文预算", tag:"记住你，但别记破产",
+    learn:["checkpointer 记聊天记录，store 记「你这个人」","remember 工具 + recall 中间件","硬裁剪 vs 自动摘要怎么选"],
+    apis:["InMemoryStore","runtime.store","trimMessages","summarizationMiddleware"] },
+  { id:"19", dir:"19-hybrid-search", stage:6, emoji:"🔍", name:"混合检索：向量也有盲区", tag:"手写 BM25 打赢向量检索的一课",
+    learn:["IDF 让型号/编号这类罕见词说话","RRF 只看排名不看分数","混合检索不是免费午餐：一路拉胯会拖后腿"],
+    apis:["MiniBM25","reciprocalRankFusion()","命中率评测"] },
+  { id:"20", dir:"20-query-rewrite-rerank", stage:6, emoji:"✍️", name:"查询改写与重排", tag:"57% → 100%：让 LLM 出手救检索",
+    learn:["改写：把用户的话翻译成文档的话","HyDE：先编个假答案再去检索","召回宽进 + 精排严出"],
+    apis:["查询改写","Multi-Query","HyDE","LLM Rerank"] },
+  { id:"21", dir:"21-web-search", stage:6, emoji:"📡", name:"联网搜索", tag:"检索源换成整个互联网，顺便认识提示词注入",
+    learn:["多检索源时靠 description 做路由","联网 Agent 必装调用刹车","限权 / 过滤 / 人工把关才是真防线"],
+    apis:["lib/websearch.js","Tavily / 博查 / SearXNG","prompt injection"] },
+  { id:"22", dir:"22-corrective-rag", stage:6, emoji:"🩺", name:"Corrective RAG", tag:"检索完先打分，不合格就改写、就上网、就承认不知道",
+    learn:["评分员的松紧怎么调","先改写重查，再考虑上网","能说「我不知道」是 RAG 的底线"],
+    apis:["CRAG 图","grade / rewrite / websearch","条件边 + 环"] },
+  { id:"23", dir:"23-mcp", stage:7, emoji:"🔌", name:"接入 MCP", tag:"把别人写好的工具插进你的 Agent",
+    learn:["MCP 把 M×N 变成 M+N","三原语的区别在「谁做主」","第三方 Server = 第三方代码 + 第三方文本"],
+    apis:["MultiServerMCPClient","McpServer","Tools / Resources / Prompts"] },
+  { id:"24", dir:"24-eval-and-serve", stage:7, emoji:"🚦", name:"评测与上线", tag:"给 Agent 写测试，再把它变成 HTTP 服务",
+    learn:["三种断言：调用 / 内容 / LLM 裁判","A/B 回归：「改进」是不是真改进","SSE 上线 + 上线前还差的六件事"],
+    apis:["评测集","LLM-as-judge","SSE","streamMode"] },
 ];
 
 // 蛇形修炼之路的节点坐标（viewBox 960x620）
@@ -206,11 +246,24 @@ const POS = {
   "06":[880,448],"07":[762,372],"08":[615,345],
   "09":[468,372],"10":[322,345],"11":[178,372],"12":[92,258],
   "13":[240,175],"14":[420,115],
+  "15":[610,30],"16":[790,-40],"17":[880,-165],"18":[720,-235],
+  "19":[545,-258],"20":[370,-240],"21":[200,-205],"22":[80,-305],
+  "23":[235,-385],"24":[440,-425],
 };
 // 跨课知识依赖（虚线）：03→10 结构化做路由、04→08 工具循环撑起检索、06→11 checkpointer 支撑暂停、05→12 子Agent
-const XLINKS = [["03","10"],["04","08"],["06","11"],["05","12"]];
-const STAGE_COLOR = {1:"var(--s1)",2:"var(--s2)",3:"var(--s3)",4:"var(--s4)"};
-const STAGE_NAME = {1:"阶段一 · 基础",2:"阶段二 · 记忆与知识",3:"阶段三 · LangGraph 编排",4:"阶段四 · 实战"};
+const XLINKS = [
+  ["03","10"],["04","08"],["06","11"],["05","12"],
+  ["11","17"],  // 手写审批图 → 官方版中间件
+  ["06","18"],  // checkpointer → 长期记忆
+  ["07","19"],  // 向量检索 → 混合检索
+  ["08","21"],  // Agentic RAG → 联网检索
+  ["16","21"],  // 刹车 → 联网 Agent 的必需品
+  ["10","22"],  // 条件路由 → CRAG 的分岔
+  ["13","24"],  // 流式 → SSE 上线
+];
+const STAGE_COLOR = {1:"var(--s1)",2:"var(--s2)",3:"var(--s3)",4:"var(--s4)",5:"var(--s5)",6:"var(--s6)",7:"var(--s7)"};
+const STAGE_NAME = {1:"阶段一 · 基础",2:"阶段二 · 记忆与知识",3:"阶段三 · LangGraph 编排",4:"阶段四 · 实战",
+  5:"阶段五 · 中间件与护栏",6:"阶段六 · RAG 进阶",7:"阶段七 · 生产化"};
 
 const doneSet = new Set(JSON.parse(localStorage.getItem("rock-agents-done") || "[]"));
 let activeId = null;
@@ -239,7 +292,7 @@ function buildSvg() {
   for (const l of LESSONS) {
     const [x,y] = POS[l.id];
     const c = STAGE_COLOR[l.stage];
-    const r = l.id === "14" ? 34 : 26;
+    const r = l.id === "24" ? 34 : 26;
     html += `
     <g class="node" data-id="${l.id}" tabindex="0" role="button"
        aria-label="第${l.id}课 ${l.name}" style="--c:${c}">
@@ -308,7 +361,7 @@ function intro() {
   document.getElementById("panel").innerHTML = `
     <span class="chip" style="background:var(--ink-dim)">修炼指南</span>
     <h2>🪨 欢迎来到矿洞</h2>
-    <p class="tagline">这条蜿蜒的小路就是你的学习路线：从左下角的 00 出发，一路点亮 15 颗矿石，终点是 🎓 毕业设计。</p>
+    <p class="tagline">这条蜿蜒的小路就是你的学习路线：从左下角的 00 出发，一路向上点亮 25 颗矿石。第 14 课 🎓 毕业设计是「本科毕业」，往上的 15~24 课是研究生课程：把玩具 Agent 做成能上生产的 Agent。</p>
     <h3>三步开跑</h3>
     <ul>
       <li><b>npm install</b> 安装依赖</li>

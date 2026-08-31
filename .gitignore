@@ -4,3 +4,8 @@ lessons/14-capstone/output-report.md
 *.log
 .DS_Store
 Thumbs.db
+
+# 课程运行时生成的数据
+lessons/*/data/
+mcp/lessons/*/data/
+mcp/.mcp.json

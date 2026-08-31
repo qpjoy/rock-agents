@@ -1,0 +1,49 @@
+# search/docker-compose.yml —— 想跑真环境时用（不跑也行，课程内置了模拟器）
+#
+#   docker compose up -d es    # 起 Elasticsearch（第 04~07、13、14 课）
+#   docker compose up -d db    # 起 PostgreSQL + pgvector（第 08、09 课）
+#   docker compose down -v     # 全部关掉并删数据
+#
+# 起来之后在仓库根目录的 .env 里加两行：
+#   ES_URL=http://localhost:9200
+#   PG_URL=postgres://rock:rock@localhost:5432/rock
+
+services:
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    container_name: rock-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false        # 教学环境图省事；生产**必须**开
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports: ["9200:9200"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 12
+
+  # 想看真正的多节点分片分布（第 06 课），把下面两个节点也起起来：
+  #   docker compose --profile cluster up -d
+  es2:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    profiles: ["cluster"]
+    environment:
+      - node.name=es2
+      - cluster.name=rock-cluster
+      - discovery.seed_hosts=es
+      - cluster.initial_master_nodes=es,es2
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+
+  db:
+    image: pgvector/pgvector:pg16          # 官方 postgres 镜像 + pgvector 扩展
+    container_name: rock-pg
+    environment:
+      POSTGRES_USER: rock
+      POSTGRES_PASSWORD: rock
+      POSTGRES_DB: rock
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rock"]
+      interval: 5s
+      retries: 10

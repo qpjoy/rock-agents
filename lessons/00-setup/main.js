@@ -29,7 +29,7 @@ if (BASE_URL && API_KEY && MODEL_NAME && !API_KEY.includes("xxxx")) {
 
 step(3, "浏览知识图谱（强烈推荐）");
 console.log("   npm run site   然后打开 http://localhost:4399");
-console.log("   全部 15 课的知识地图都在那里，点节点可以看每课讲什么。");
+console.log("   全部 25 课的知识地图都在那里，点节点可以看每课讲什么。");
 
 console.log("");
 console.log(bold(green("✅ 心智模型加载完毕。出发：npm run lesson 01 —— 让海盗开口说话！")));

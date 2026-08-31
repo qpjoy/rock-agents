@@ -1,0 +1,4 @@
+# Claude Agent SDK 教程 · Python 依赖
+# 安装：pip install -r requirements.txt
+claude-agent-sdk>=0.2.126
+python-dotenv>=1.0.0

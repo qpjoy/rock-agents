@@ -1,0 +1,27 @@
+{
+  "name": "claude-agent-sdk-lessons",
+  "version": "1.0.0",
+  "description": "🪨 Rock Agents · Claude Agent SDK 修炼手册 —— JS / Python 双语对照，从入门到精通",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "lesson": "node run.js"
+  },
+  "keywords": [
+    "claude",
+    "claude-agent-sdk",
+    "agent",
+    "anthropic",
+    "tutorial",
+    "chinese"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.218",
+    "dotenv": "^17.4.2",
+    "zod": "^4.0.0"
+  }
+}

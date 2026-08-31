@@ -1,0 +1,17 @@
+# 依赖
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# 密钥
+.env
+
+# 课程运行时产生的临时文件 / 沙盒 / 审计日志
+sandbox/
+**/sandbox/
+audit.log
+*.log
+
+# SDK 在本地保存的会话记录等
+.claude/

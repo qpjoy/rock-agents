@@ -1,0 +1,18 @@
+{
+  "name": "mcp-lessons",
+  "version": "1.0.0",
+  "description": "🪨 Rock Agents · MCP 协议实战 —— 手写 Server / Client，JS / Python 双语对照",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "lesson": "node run.js",
+    "inspector": "npx -y @modelcontextprotocol/inspector"
+  },
+  "keywords": ["mcp", "model-context-protocol", "agent", "tutorial", "chinese"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.0"
+  }
+}

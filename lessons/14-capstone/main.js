@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import readline from "node:readline/promises";
 import { Document } from "@langchain/core/documents";
-import { getModel } from "../../lib/llm.js";
+import { getModel, structured } from "../../lib/llm.js";
 import { getEmbeddings } from "../../lib/embeddings.js";
 import { MiniVectorStore } from "../../lib/vectorstore.js";
 import { NOTES } from "./knowledge.js";
@@ -40,8 +40,7 @@ async function plan(state) {
   const Outline = z.object({
     sections: z.array(z.string()).min(3).max(5).describe("报告大纲，每条是一个要回答的问题"),
   });
-  const r = await getModel({ temperature: 0 })
-    .withStructuredOutput(Outline)
+  const r = await structured(Outline, { temperature: 0 }) // 兼容层，见第 03 课
     .invoke(`为题为《${state.topic}》的技术报告拟定大纲。读者是有前端基础的初学者。`);
   console.log(cyan("   📋 大纲:"));
   r.sections.forEach((s, i) => console.log(cyan(`      ${i + 1}. ${s}`)));
@@ -154,6 +153,6 @@ outro(
     "确定性步骤用图编排，创造性步骤才交给模型",
     "落盘前设审批关卡 = 生产级 Agent 的标准姿势",
   ],
-  "",
+  "15",
 );
-console.log("🎓 恭喜毕业！下一步路线图见 lessons/14-capstone/README.md 的「毕业之后的地图」。\n");
+console.log("🎓 本科毕业！第 15~24 课是研究生课程：护栏、长期记忆、RAG 进阶、MCP、评测上线。\n");

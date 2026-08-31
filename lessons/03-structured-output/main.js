@@ -1,11 +1,9 @@
 // 第 03 课 · 结构化输出：外卖差评分析师 📊
 import { z } from "zod";
-import { getModel } from "../../lib/llm.js";
-import { banner, step, user, tip, outro, cyan, dim } from "../../lib/pretty.js";
+import { structured, structuredMethod } from "../../lib/llm.js";
+import { banner, step, user, tip, outro, cyan, dim, yellow } from "../../lib/pretty.js";
 
 banner("📊", "第 03 课 · 结构化输出：外卖差评分析师");
-
-const model = getModel({ temperature: 0 }); // 提取类任务用低温，稳定第一
 
 // ─────────────────────────────────────────────
 step(1, "用 zod 定义我们想要的数据结构");
@@ -22,7 +20,13 @@ tip("schema 描述得越具体，模型输出越准 —— .describe() 不是注
 
 // ─────────────────────────────────────────────
 step(2, "绑定 schema，让模型变成「智能解析函数」");
-const analyst = model.withStructuredOutput(ReviewSchema);
+
+// 标准写法是 model.withStructuredOutput(ReviewSchema)。
+// 但「OpenAI 兼容」只兼容接口形状，不保证兼容所有特性 —— 很多服务商（含 DeepSeek）
+// 并不支持它默认使用的 json_schema 响应格式，直接调会 400。
+// 所以本教程统一走 lib/llm.js 里的 structured()：json_schema → functionCalling → 提示词硬编 JSON
+// 三级自动降级，任何服务商都能跑。提取类任务用低温，稳定第一。
+const analyst = structured(ReviewSchema, { temperature: 0 });
 
 const reviews = [
   "外卖到的时候汤全洒了，米饭也是凉的，等了一个半小时，再也不点这家了！！",
@@ -41,10 +45,17 @@ for (const review of reviews) {
 }
 tip("看到了吗？LLM 的输出直接驱动了 if (r.needRefund) 这样的业务代码 —— 这就是 LLM 接入传统系统的桥梁。");
 
+console.log("");
+console.log(yellow(`   🔧 你这个服务商实际用上的是「${structuredMethod()}」这一档：`));
+console.log(dim("      jsonSchema      = 服务端按 schema 约束解码，最稳（OpenAI 等支持）"));
+console.log(dim("      functionCalling = 伪装成一次工具调用来拿结构化参数（DeepSeek deepseek-chat 走这档）"));
+console.log(dim("      prompt          = 把 schema 写进提示词 + 解析回来（思考模型等只能走这档，最不稳但总能用）"));
+
 outro(
   [
     "zod schema 定义结构，.describe() 给模型当说明书",
     "withStructuredOutput() → 输出是校验过的对象，不是散文",
+    "「OpenAI 兼容」不等于特性都兼容：结构化输出要准备降级方案",
     "非结构化文字 → 结构化数据 = LLM 最值钱的用法之一",
   ],
   "04",
