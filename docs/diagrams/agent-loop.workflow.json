@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title": "Agent 怎样借助工具办事", "subtitle": "教学流程：模型选择动作，程序执行工具，结果交回模型", "locale": "zh-CN", "quality_profile": "showcase", "visual_preset": "editorial"},
+  "lanes": [{"id":"person","label":"提出需求的人"},{"id":"model","label":"模型：判断下一步"},{"id":"program","label":"程序：真正执行"}],
+  "mainPath": ["request","decide","execute","observe","reply"],
+  "nodes": [
+    {"id":"request","lane":"person","col":0,"type":"external","label":"提出问题","sublabel":"一次可以借几本书？","width":180},
+    {"id":"decide","lane":"model","col":1,"type":"backend","label":"选择工具","sublabel":"决定查询借书规则","width":180},
+    {"id":"execute","lane":"program","col":2,"type":"messagebus","label":"程序查资料","sublabel":"执行已声明的查询函数","width":180},
+    {"id":"observe","lane":"model","col":3,"type":"backend","label":"理解工具结果","sublabel":"依据是否足够？","width":180},
+    {"id":"reply","lane":"person","col":4,"type":"frontend","label":"收到回答","sublabel":"最多三本，注明依据","width":180}
+  ],
+  "edges": [
+    {"from":"request","to":"decide"},
+    {"from":"decide","to":"execute","label":"调用请求"},
+    {"from":"execute","to":"observe","label":"资料结果"},
+    {"from":"observe","to":"reply","label":"依据足够"},
+    {"from":"observe","to":"decide","label":"需要继续查","variant":"dashed","role":"return"}
+  ],
+  "cards": [{"dot":"cyan","title":"谁真正执行？","items":["模型生成调用请求，程序校验参数并执行工具。","本图是教学概念流程，不表示已运行真实图书系统。"]},{"dot":"amber","title":"什么时候停止？","items":["依据足够时回答；达到调用限制时停止。","没有可靠依据时说明不知道，不能无限查询。"]}]
+}

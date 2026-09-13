@@ -1,7 +1,7 @@
 {
   "name": "rock-agents",
   "version": "1.0.0",
-  "description": "🪨 Rock Agents — Agent 从零到 Master 修炼手册：基于 LangChain.js 1.x + LangGraph.js 的中文互动教程",
+  "description": "用 Node.js 学习模型、Agent、搜索、RAG 与 MCP：从日常案例到源码，各技术系列独立组织",
   "type": "module",
   "private": true,
   "engines": {
@@ -10,7 +10,10 @@
   "scripts": {
     "check": "node scripts/doctor.js",
     "lesson": "node scripts/run.js",
-    "site": "node scripts/serve-site.js"
+    "site": "npm run site:build && node scripts/serve-site.js",
+    "site:build": "node scripts/build-site.js",
+    "validate": "node scripts/validate-learning.js",
+    "test": "node --test scripts/learning.test.js scripts/site.test.js scripts/assistant.test.js scripts/progress.test.js scripts/case-studies.test.js scripts/lab.test.js"
   },
   "keywords": [
     "agent",
@@ -32,5 +35,8 @@
     "dotenv": "^17.4.2",
     "langchain": "^1.5.2",
     "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "markdown-it": "15.0.2"
   }
 }

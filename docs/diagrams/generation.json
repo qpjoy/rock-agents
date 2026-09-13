@@ -1,0 +1,9 @@
+{
+  "generator": "https://github.com/tt-a1i/archify",
+  "revision": "c1443b31b496eebf4a68bf83151816c955ddb796",
+  "input": "agent-loop.workflow.json",
+  "output": "agent-loop.html",
+  "inputSha256": "4817caabfcf9fc691ff2445d0ee9dd435be16d17f0d119a325db8b9d4fa5359b",
+  "outputSha256": "991494b6ae76e5fb72bc975107a29dd0a8eaac1be3c1a1c5cf3d02435edc5330",
+  "validation": {"profile":"showcase","checksPassed":9,"checkCount":9,"errors":0,"warnings":0}
+}

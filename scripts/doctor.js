@@ -1,6 +1,6 @@
 // scripts/doctor.js —— 环境体检：npm run check
 // 逐项检查你的环境是否就绪，并真实调用一次模型验证连通性。
-import "dotenv/config";
+import "../lib/load-env.js";
 import { existsSync } from "node:fs";
 
 const ok = (m) => console.log(`  ✅ ${m}`);

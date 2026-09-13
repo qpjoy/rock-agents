@@ -1,32 +1,36 @@
-// scripts/run.js —— 课程运行器
-// 用法:  npm run lesson 05     （运行第 05 课）
-//        npm run lesson        （列出全部课程）
 import { readdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import "../lib/load-env.js";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const lessonsDir = path.join(root, "lessons");
-const lessons = readdirSync(lessonsDir).filter((d) => /^\d{2}-/.test(d)).sort();
-
-const arg = process.argv[2];
-
-if (!arg) {
-  console.log("\n📚 全部课程（npm run lesson <编号> 开始学习）：\n");
-  for (const l of lessons) console.log(`   ${l.slice(0, 2)}  ${l.slice(3)}`);
-  console.log("\n例如：npm run lesson 01\n");
+const root = fileURLToPath(new URL("../", import.meta.url));
+const tracks = {
+  start: "00_start", basics: "01_foundations", advanced: "05_advanced",
+  langchain: "02_agents/langchain/lessons", claude: "02_agents/claude-agent-sdk/lessons",
+  search: "03_retrieval/search/lessons", mcp: "04_mcp/lessons",
+};
+let [track, number, ...args] = process.argv.slice(2);
+if (track && /^\d+$/.test(track)) { number = track; track = "langchain"; }
+if (!track) {
+  console.log("学习顺序：start → basics → langchain / claude → search → mcp → advanced\n示例：npm run lesson -- start\n      npm run lesson -- langchain 01\n列出分支课程：npm run lesson -- search");
   process.exit(0);
 }
-
-const num = arg.padStart(2, "0");
-const match = lessons.find((l) => l.startsWith(num + "-"));
-if (!match) {
-  console.error(`❌ 找不到第 ${num} 课。运行 npm run lesson 查看全部课程。`);
+if (!Object.hasOwn(tracks, track)) {
+  console.error(`未知分支：${track}。可选：${Object.keys(tracks).join(', ')}`);
   process.exit(1);
 }
-
-const entry = path.join(lessonsDir, match, "main.js");
-console.log(`\n🚀 正在运行 lessons/${match}/main.js ...`);
-const child = spawn(process.execPath, [entry], { stdio: "inherit", cwd: root });
-child.on("exit", (code) => process.exit(code ?? 0));
+let dir = path.join(root, tracks[track]);
+if (!["start", "basics", "advanced"].includes(track)) {
+  const lessons = readdirSync(dir).filter(d => /^\d{2}-/.test(d)).sort();
+  if (!number) { console.log(lessons.join("\n")); process.exit(0); }
+  const match = /^\d{1,2}$/.test(number) && lessons.find(d => d.startsWith(number.padStart(2,"0")+"-"));
+  if (!match) { console.error(`找不到课程：${track} ${number}`); process.exit(1); }
+  dir = path.join(dir, match);
+} else if (number) args.unshift(number);
+const entry = path.join(dir, "main.js");
+console.log(`\n运行 ${path.relative(root, entry)}\n`);
+const cwd = ["claude", "search", "mcp"].includes(track) ? path.resolve(dir, "../..") : root;
+const child = spawn(process.execPath, [entry, ...args], { stdio: "inherit", cwd });
+child.on("error", error => { console.error(error.message); process.exitCode = 1; });
+child.on("exit", (code, signal) => process.exit(code ?? (signal ? 1 : 0)));

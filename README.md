@@ -1,228 +1,111 @@
-# 🪨 Rock Agents — Agent 从零到 Master 修炼手册
+# Rock Agents · 用 Node.js 学习 AI
 
-> 一套**边看、边跑、边学**的 AI Agent 中文实战教程，基于 **LangChain.js 1.x + LangGraph.js**。
-> 专为有 JavaScript / 前端基础的同学设计：不用懂 Python，不用懂机器学习，`.env` 里填 3 行就能跑通全部课程。
+从生活中的问题出发，学习模型、Agent、搜索、RAG、MCP 和多步流程。每个技术系列保持独立，先用简单语言理解问题，再运行案例，最后按需深入源码。
 
-<p>
-  <img alt="lessons" src="https://img.shields.io/badge/%E8%AF%BE%E7%A8%8B-25%20%E8%AF%BE-4ade80">
-  <img alt="langchain" src="https://img.shields.io/badge/LangChain.js-1.x-38bdf8">
-  <img alt="langgraph" src="https://img.shields.io/badge/LangGraph.js-1.x-f472b6">
-  <img alt="license" src="https://img.shields.io/badge/License-MIT-fbbf24">
-</p>
+## 选一条适合自己的阅读路线
 
-## ✨ 这套教程有什么不一样
+**没有开发经验**：从 00 起步，依次完成基础导读 → JavaScript 小练习 → 提示词与模型请求 → Skill 操作说明 → 工具与 Agent 循环。能独立解释输入、执行和结果后，再进入 LangChain 00–05。不必一开始就理解框架源码。
 
-- **原理优先**：第 04 课带你**亲手写出 Agent 的核心循环**，向量库 [50 行](lib/vectorstore.js)、BM25 [60 行](lib/bm25.js)全是自己实现 —— 学完框架换了你也不慌。
-- **国内外模型即插即用**：DeepSeek、Kimi、智谱、SiliconFlow、OpenRouter、OpenAI……任何 OpenAI 兼容接口，改 `.env` 三行即可。
-- **案例活泼不枯燥**：海盗翻译官🏴‍☠️、骰子仙人🎲、火锅店客服🍲、发帖审批官✋、创业小分队👥……
-- **互动知识图谱**：`npm run site` 打开修炼地图，点亮你学完的每一颗矿石（也可部署到 GitHub Pages）。
-- **不教过时 API**：全程 LangChain 1.x 的 `createAgent` + **middleware 全家桶** + LangGraph 1.x，紧贴官方最新推荐。
-- **一路讲坑**：每节课都写下了实际跑出来的翻车现场（无限循环、提示词注入、断言写脆了伪造回归……）—— 这些是教程里最少见、也最省你时间的部分。
+**熟悉 Node.js**：快速浏览配置和概念，按“手写工具循环 → 框架封装 → 检索实现 → 状态编排 → 评测”读源码。原有 63 节课程及源码保留，不需要从术语解释重新学起。
 
-> 🧩 **本仓库还有另外三条轨道**：[**Claude Agent SDK 修炼手册**](claude-agent-sdk/README.md)（12 课 · 官方库实战）、[**MCP 协议实战**](mcp/README.md)（10 课 · 造给所有 Agent 用的能力）和 [**搜索修炼手册**](search/README.md)（16 课 · 从 LIKE 到 RAG，零依赖）。四条线互补，见文末[「四条轨道」](#-四条轨道)。
-
-## 🚀 三分钟跑起来
-
-```bash
-# 1. 安装依赖
-npm install
-
-# 2. 配置模型（复制模板，填 3 行：BASE_URL / API_KEY / MODEL_NAME）
-cp .env.example .env        # Windows: copy .env.example .env
-
-# 3. 环境体检（会真实调用一次模型验证连通）
-npm run check
-
-# 4. 开始修炼！
-npm run lesson 00
-```
-
-<details>
-<summary>📦 .env 怎么填？（点开看常见服务商速查表）</summary>
-
-| 服务商 | BASE_URL | MODEL_NAME |
-|---|---|---|
-| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` |
-| Kimi 月之暗面 | `https://api.moonshot.cn/v1` | `kimi-k2-0905-preview` |
-| 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | `glm-4.7` |
-| SiliconFlow | `https://api.siliconflow.cn/v1` | `deepseek-ai/DeepSeek-V3` |
-| OpenRouter | `https://openrouter.ai/api/v1` | `deepseek/deepseek-chat` |
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
-
-RAG 课程（07/08、19~22）**强烈建议**配一个嵌入模型（推荐 SiliconFlow 免费的 `BAAI/bge-m3`）；不配也能跑，会自动降级为内置的本地教学嵌入器。
-
-> 第 19 课会让你亲眼看到这个差别有多大：用玩具嵌入器时，手写 60 行的 BM25 能把向量检索打成 **4:1**。配好嵌入模型前后各跑一遍第 19 课，是整套 RAG 阶段最值钱的一次实验。
-
-联网搜索课程（21/22）可选配 Tavily / 博查 / SearXNG；不配会自动尝试免 key 的维基百科，再不行就用内置离线语料。全部配置详见 [.env.example](.env.example)。
-
-</details>
-
-## 🗺️ 修炼路线（25 课 · 7 阶段）
-
-> 每课 = 中文教程 README + 可运行案例 + 练习题，15~40 分钟。**每一课的代码都是真跑通过才写进教程的。**
-> 完整互动版：`npm run site` → http://localhost:4399
-
-### 🌱 阶段一 · 基础：从 LLM 到第一个 Agent
-
-| # | 课程 | 你将掌握 |
-|---|---|---|
-| 00 | [Agent 的心智模型 🧭](lessons/00-setup/README.md) | Agent = LLM + 工具 + 循环（全教程最重要的公式） |
-| 01 | [Hello LLM：海盗翻译官 🏴‍☠️](lessons/01-hello-llm/README.md) | 接入任何兼容服务、消息三角色、temperature |
-| 02 | [提示词模板与流式：夸夸生成器 ✨](lessons/02-prompts-streaming/README.md) | 提示词组件化、few-shot、打字机效果 |
-| 03 | [结构化输出：外卖差评分析师 📊](lessons/03-structured-output/README.md) | zod + withStructuredOutput，LLM 接入现有系统的桥梁 |
-| 04 | [手写工具调用循环：骰子仙人 🎲](lessons/04-tool-calling/README.md) | **★ 核心课**：亲手写出 Agent 的心脏 |
-| 05 | [第一个 Agent：全能小助手 🤖](lessons/05-first-agent/README.md) | createAgent、ReAct 模式 |
-
-### 🧠 阶段二 · 记忆与知识（RAG）
-
-| # | 课程 | 你将掌握 |
-|---|---|---|
-| 06 | [记忆：金鱼与大象 🐠🐘](lessons/06-memory/README.md) | checkpointer、thread_id、多用户会话隔离 |
-| 07 | [RAG 基础：火锅店知识库客服 🍲](lessons/07-rag-basics/README.md) | 切分→嵌入→检索→生成，50 行读懂向量库 |
-| 08 | [Agentic RAG：图书管理员 📚](lessons/08-agentic-rag/README.md) | 检索变工具、查询改写、引用来源 |
-
-### 🕸️ 阶段三 · LangGraph 编排
-
-| # | 课程 | 你将掌握 |
-|---|---|---|
-| 09 | [LangGraph 基础：深夜食堂流水线 🍜](lessons/09-langgraph-basics/README.md) | State / Node / Edge，图式思维 |
-| 10 | [条件路由：客服分诊台 🚦](lessons/10-conditional-routing/README.md) | 条件边、分诊模式（LLM 当裁判，图来分流） |
-| 11 | [人机协作：发帖审批官 ✋](lessons/11-human-in-the-loop/README.md) | interrupt 暂停审批、Command 恢复、打回重写的环 |
-| 12 | [多智能体：创业小分队 👥](lessons/12-multi-agent/README.md) | Supervisor 模式、agent-as-tool |
-
-### 🚀 阶段四 · 实战（本科毕业）
-
-| # | 课程 | 你将掌握 |
-|---|---|---|
-| 13 | [流式与用户体验：会直播的 Agent 📡](lessons/13-streaming-ux/README.md) | 步骤级进度 + token 打字机 + SSE 对接前端 |
-| 14 | [毕业设计：深度研究助理 🎓](lessons/14-capstone/README.md) | **前 14 课大合体**：Deep Research 迷你版 |
-
-> 👆 到这里你能做出一个**跑得起来的** Agent。下面 10 课是研究生课程：把它做成一个**能上生产的** Agent。
-
-### 🔌 阶段五 · 中间件与护栏
-
-| # | 课程 | 你将掌握 |
-|---|---|---|
-| 15 | [中间件：给 Agent 装插件 🔌](lessons/15-middleware/README.md) | LangChain 1.x 旗舰特性，洋葱模型，手写成本仪表盘 |
-| 16 | [护栏与容错 🛡️](lessons/16-guardrails/README.md) | PII 脱敏、自动重试、模型降级、成本刹车 |
-| 17 | [官方版人机协作：运维值班室 🚨](lessons/17-hitl-middleware/README.md) | 一行中间件干掉第 11 课的 100 行审批图 |
-| 18 | [长期记忆与上下文预算 🐘](lessons/18-long-term-memory/README.md) | 跨会话记住用户，长对话不烧钱 |
-
-### 🔍 阶段六 · RAG 进阶
-
-| # | 课程 | 你将掌握 |
-|---|---|---|
-| 19 | [混合检索：向量也有盲区 🔍](lessons/19-hybrid-search/README.md) | **手写 BM25 打赢向量检索**，RRF 融合，命中率评测 |
-| 20 | [查询改写与重排 ✍️](lessons/20-query-rewrite-rerank/README.md) | 改写 / 多查询 / HyDE / 重排，实测 57% → 100% |
-| 21 | [联网搜索 📡](lessons/21-web-search/README.md) | 检索源换成整个互联网 + **提示词注入防御** |
-| 22 | [Corrective RAG 🩺](lessons/22-corrective-rag/README.md) | 检索完先打分，不合格就改写、上网、承认不知道 |
-
-### 🚦 阶段七 · 生产化
-
-| # | 课程 | 你将掌握 |
-|---|---|---|
-| 23 | [接入 MCP 🔌](lessons/23-mcp/README.md) | 把别人写好的工具插进你的 Agent |
-| 24 | [评测与上线 🚦](lessons/24-eval-and-serve/README.md) | 给 Agent 写测试集、A/B 回归、包成 HTTP+SSE 服务 |
-
-## 📁 项目结构
-
-```
-rock-agents/
-├── lessons/          # 25 课：每课一个目录（README 教程 + main.js 可运行案例）
-├── lib/              # 公共库，全部零依赖手写、可读：
-│   ├── llm.js            # 模型工厂 + 结构化输出三级降级（json_schema→工具调用→提示词）
-│   ├── embeddings.js     # 嵌入器工厂（带本地玩具降级）
-│   ├── vectorstore.js    # 50 行教学向量库
-│   ├── bm25.js           # 60 行 BM25 + RRF 融合
-│   ├── websearch.js      # 联网搜索（Tavily/博查/SearXNG/维基/离线兜底）
-│   └── pretty.js         # 终端美化
-├── scripts/          # npm run lesson|check|site 背后的脚本
-├── docs/             # 互动知识图谱（单文件站点，可开 GitHub Pages）
-├── .env.example      # 唯一需要配置的东西
-│
-├── claude-agent-sdk/ # 姊妹篇：Claude Agent SDK 12 课（JS/Python 双语，独立依赖）
-├── search/           # 姊妹篇：搜索修炼手册 16 课（零 npm 依赖，内置 MiniES 模拟器）
-└── mcp/              # 姊妹篇：MCP 协议实战 10 课（JS/Python 双语，独立依赖，无需 API key）
-```
-
-## 💡 学习建议
-
-1. **顺序学**：课程有精心设计的依赖关系（图谱里的虚线），跳课容易懵。
-2. **三步一课**：先 `npm run lesson XX` 看现象 → 再读 README 懂原理 → 最后做练习题。
-3. **不用一口气学完**：每天 1~2 课，一周左右毕业；图谱进度存在浏览器里随时回来。
-4. **动手改**：每个案例都欢迎乱改 —— 改坏了 `git checkout .` 就复原。
-
-## 🧩 四条轨道
-
-本仓库有四套互补的中文实战教程，**每一课的代码都是真跑通了才写进教程的**。
-
-| 轨道 | 讲什么 | 规模 | 你的角色 |
+| 顺序 | 学什么 | 日常比方 | 入口 |
 |---|---|---|---|
-| **lessons/**（本篇） | LangChain.js + LangGraph：Agent 的原理与工程化 | 25 课 | 造 **Agent**（懂原理） |
-| [**claude-agent-sdk/**](claude-agent-sdk/README.md) | Anthropic 官方 Claude Agent SDK | 12 课 · JS/Python 双语 | 造 **Agent**（用官方库） |
-| [**mcp/**](mcp/README.md) | MCP 协议本身：手写 Server / Client、调试、部署、发布 | 10 课 · JS/Python 双语 | 造 **能力**（给所有 Agent 用） |
-| [**search/**](search/README.md) | 检索：倒排索引 / BM25 / Elasticsearch / PostgreSQL / 向量 / RAG / 架构 | 16 课 · **零 npm 依赖** | 造 **Agent 的眼睛** |
+| 00 | 运行环境、统一凭证、token | 服务钥匙与文字计量 | [从这里开始](00_start/README.md) |
+| 01 | 模型、工具、搜索与 RAG | 图书馆查规则再回答 | [基础概念与离线体验](01_foundations/README.md) |
+| 02 | 各系列的 Agent 实现 | 会选择工具的办事助手 | [Agent 系列](02_agents/README.md) |
+| 03 | 搜索与 RAG 的学习路径 | 找书、挑资料、开卷答题 | [检索导读](03_retrieval/README.md) |
+| 04 | 独立 MCP 协议系列 | 按统一规范借用工具 | [MCP 系列](04_mcp/README.md) |
+| 05 | 编排、审核、协作与交付 | 春游安排、岗位交接 | [进阶导读与离线体验](05_advanced/README.md) |
 
-### 🤖 Claude Agent SDK 修炼手册
+目录编号表示推荐学习顺序，不是难度排名。03 和 05 提供跨系列导读；其中引用的框架课程仍属于原系列。
 
-想用 **Anthropic 官方的 Claude Agent SDK**（Claude Code 的库化版本）造 Agent？
+## 先运行，再看代码
 
-- **12 课，JS / Python 双语对照** —— 同一个案例两种语言并排，看一遍懂两种。
-- 从 `query()` 三行起步，一路到自定义工具、外部 MCP、hooks、运行时审批、子代理、多轮会话。
-- 案例活泼：AI 值日生🤖、毒舌审稿官🎭、奶茶店点单机器人🧋、安全守卫🛡️、代码审查小队👥……
+推荐分段学习：基础路线 → 一个系列的入门课程 → 记忆与检索 → 状态与编排 → 评测与工程。搜索、MCP、Claude 是独立分支，按需要进入，不要求按目录把所有课连续学完。每章顶部给出先修与阶段，每个小节标题和目录标注参考学习时间。时间是阅读、理解与练习的规划估算，不含安装排障、服务等待和隔天复习，也不保证在指定分钟内掌握。
 
-```bash
-cd claude-agent-sdk && npm install && npm run lesson 00
-```
+默认预览端口是 4399；若已被占用，可在 Git Bash / Linux 使用 `LEARNING_PORT=4400 npm run site`，按终端显示的地址打开。
 
-### 🔌 MCP 协议实战
+网页右下角的“学习答疑”支持划词后查教材或提问模型。查教材完全离线；点击“问模型”才发送所选文字、问题、本章标题及少量最近对话，使用根目录的兼容模型配置。新增配置或服务代码变更后，需重新运行 `npm run site`。
 
-前两条教你**造 Agent**，这一条教你**造能力** —— 你写的 MCP Server，Claude Code、Cursor、LangChain、Agent SDK **全都能插上用**。
+所有命令默认使用 **Windows Git Bash 或 Linux Bash**。第一次接触 Node.js，请先按 [00 起步](00_start/README.md) 安装 nvm、切换 Node.js 版本，再用 `node 00_start/hello.js` 跑通早餐小程序。
 
-- **第 00 课不用任何 SDK**：手写 JSON-RPC 报文塞进 Server 的 stdin，看完 MCP 就没有神秘感了。
-- 一条贯穿的案例：「石头笔记」Server 从三个工具，一路长到能发布的完整产品。
-- **讲实测不讲传说**：那个流传的"一句 `print` 就连不上"，第 05 课实测推翻了它，给出更准确的结论。
-- **紧跟协议演进**：第 07 课有一份 2026 年的过时清单（`sampling` / `logging` / `roots` 已被 SEP-2577 废弃）。
-- 不需要模型，**不用配任何 API key** 就能全部跑完。
+在项目根目录使用 Node.js 20 或更高版本：
 
 ```bash
-cd mcp && npm install && npm run lesson 00
-# Python: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python run.py 00
+npm run lesson -- start                  # 不联网：配置状态与 token 说明
+npm run lesson -- basics                 # 不联网：图书馆问答模拟
+npm run lesson -- advanced               # 不联网：春游流程模拟
+npm run lesson -- advanced --over-budget # 看超预算分支
 ```
 
-### 🔎 搜索修炼手册
-
-Agent 再聪明，**看不到正确的资料也只能编**。这条轨道专治检索。
-
-- **零依赖、零环境**：`npm install` 都不用跑。ES 是 REST 服务（`fetch` 就够），PG 走 `psql`。
-- **不装 Docker 也能学 ES**：内置一个 [400 行的 `MiniES` 模拟器](search/lib/mines.js)，
-  分片、近实时、Query DSL、聚合、kNN 全有，**DSL 和真 ES 完全一致** —— 配上 `ES_URL` 后同一段代码直接打到真集群。
-- **数字说话**：几乎每课都跑一遍评测集，`Recall / Precision / MRR / nDCG` 直接打在终端上。
-- **翻车现场全部保留**：查询改写把效果改坏了、标题加权是负收益、RRF 输给单路…… 都是真跑出来的。
-- 专门为「**手上有个重度依赖 ES 的项目**」写了两课：
-  [第 13 课](search/lessons/13-es-to-rag/README.md) 三种 ES + RAG 共存架构 + 迁移七步，
-  [第 14 课](search/lessons/14-production-arch/README.md) 生产架构、降级预案、成本控制。
+调用真实模型之前，按 [00 起步](00_start/README.md) 配置根目录 `.env` 并运行 `npm install`。
 
 ```bash
-cd search && npm run check && npm run lesson 00
+npm run lesson -- langchain       # 列出 LangChain 课程
+npm run lesson -- langchain 01    # 日常通知改写：真实模型调用
+npm run lesson -- claude          # 列出 Claude SDK 课程
+npm run lesson -- search 00       # 搜索系列第一课
+npm run lesson -- mcp 00          # MCP 系列第一课
+npm run site                     # 本地学习地图：http://localhost:4399
 ```
 
-### 四条线怎么交汇
+`npm run check` 会真实调用服务，可能产生费用。Claude SDK 需在根目录另运行 `npm --prefix 02_agents/claude-agent-sdk install`；独立 MCP 的依赖见其 README。已有数字命令 `npm run lesson 04` 继续指向 LangChain 第 04 课。
 
-- LangChain 篇[第 23 课](lessons/23-mcp/README.md) 用 `MultiServerMCPClient` 把 MCP 工具接进 `createAgent`
-- Agent SDK 篇第 06 课用 `mcpServers` 配置接入
-- MCP 篇[第 08 课](mcp/lessons/08-integrate/README.md) **同一个 Server，三端各接一遍**
-- 搜索篇[第 15 课](search/lessons/15-search-agent/README.md) 把混合检索包成 Agent 工具，
-  和 LangChain 篇[第 19~22 课](lessons/19-hybrid-search/README.md)的 RAG 进阶正好对上：
-  **那边站在 Agent 的角度用检索，这边站在检索的角度把 ES / PG / 向量全部打通。**
+## 目录按系列组织，概念通过导读关联
 
-建议顺序：**LangChain 篇（懂原理）→ MCP 篇（造能力）→ Agent SDK 篇（用官方库落地）**，
-搜索篇随时可以插进来 —— 它零依赖、不依赖前面任何一课，做 RAG 卡住的时候来看效果最好。
+```text
+00_start/                  起步、统一配置说明与离线检查
+01_foundations/            基础概念、读代码入门与离线体验
+02_agents/
+  langchain/               LangChain / LangGraph 完整系列（25 课）
+    lessons/               包括该系列的 RAG、MCP 和编排
+  claude-agent-sdk/        Claude SDK 完整系列（12 课，含 Python 对照）
+03_retrieval/
+  search/                  独立搜索系列（16 课）
+04_mcp/                    独立协议、Server / Client 系列（10 课）
+05_advanced/               进阶概念导读、各系列入口与离线流程体验
+lib/                       共用模型配置、教学算法和终端显示
+scripts/                   统一运行、检查和学习地图
+docs/                      学习地图与内容维护规范
+.env.example               全项目配置模板
+```
 
-## 🤝 贡献 & 许可证
+**不能因为两课都讲 MCP 就移到一起**：LangChain 适配器与 Claude SDK 在语法、权限和能力上可能不同。未来新增 GPT / OpenAI SDK 或其他社区框架时，在 `02_agents` 下新增独立系列。模型兼容接口不等于厂商 Agent SDK。
 
-欢迎 Issue / PR：修错别字、加练习题、贡献新案例都行。[MIT License](LICENSE)。
+## 图文学习站
 
----
+[沉浸式实验台](docs/immersive-lab.md)把项目文件、`.env` 填写与下载、Agent 消息流转和 npm 命令解释放到同一个界面。无需编辑器即可离线演练；真实执行仍通过 Node.js 与终端完成。
 
-⛏️ 现在就开始：`npm run lesson 00`
+首页的生活案例区可直接进入六个逐步图解：早餐结账、图书馆查规定、通知提示词、Skill 手册、工具调用和春游预算。各案例可以切换情况，并查看每一步的输入、处理者、操作与输出。场景插图使用内嵌 SVG，离线可用；图解是与 demo 核对过的教学重现，不是实时模型轨迹。具体边界与本轮优化见 [案例审核记录](docs/case-review.md)。
+
+`npm run site` 构建并启动完整 HTML 手册。在界面中按系列选择课程、阅读 Markdown 排版的正文、展开本章目录、对照源码。每节系列课都有生活场景、知识结构图、简化流程图与自检问题；图中可悬停或右键打开节点操作、逐步浏览并导出 SVG。
+
+首页包含整体学习路线和项目技术结构。Agent 工具调用完整图直接复用 Archify 的生成产物，支持独立图表浏览；选型、许可证和实际验证见 [Archify 调研](docs/archify-research.md)。
+
+构建后的 `docs/index.html` 包含教材、源码和图表，可直接双击离线阅读，不需要模型 Key 或 CDN。修改 Markdown 或图表数据后运行 `npm run site:build` 更新产物。阅读进度只保存在当前浏览器。
+
+## 每课怎么学
+
+学习站新增通关总览：每个教学小节完成随堂核对，每章再完成场景题，全部通过后自动打勾。答错可看解释再试；阅读不锁定。小节题是开卷检查，章末题核对关键概念，仍需完成下面的修改实验。当前浏览器会保存答题记录；旧版手动标记不直接算通过，内容变更会让受影响的关卡重新核对。
+
+图中节点支持悬停、右键与键盘 Enter 打开操作卡，可以定位本章正文、进入相关课程、查教材或准备模型提问。触屏可点按节点，也可使用“当前节点操作”按钮。选中文字后右键同样能打开操作；悬停和打开菜单不会直接跳转或调用模型。
+
+1. **先理解**：用自己的话说出场景、输入、输出；遇到术语先查基础概念。
+2. **再观察**：运行原例，辨认用户输入、工具结果、模型回答和提示文字。模拟输出不等于真实模型能力。
+3. **动手改**：只改一个问题或一份资料，对比结果，说明为什么改变。
+4. **深入读**：追踪入口 → 共用函数 → SDK 调用；读原课程中的原理、边界与实验。
+
+终端始终保留角色文字标签，不靠颜色判断意义；设置 `NO_COLOR=1` 可以禁用颜色，重定向输出默认不带颜色。
+
+维护课程时遵循 [课程编写规范](docs/teaching-guide.md)，保持生活场景、初学者导读和源码路线一致。
+
+## 旧路径迁移
+
+| 旧路径 | 新路径 |
+|---|---|
+| `lessons/` | `02_agents/langchain/lessons/` |
+| `claude-agent-sdk/` | `02_agents/claude-agent-sdk/` |
+| `search/` | `03_retrieval/search/` |
+| `mcp/` | `04_mcp/` |
+
+各系列保留课内编号及目录。旧的子目录 `.env` 内容需要合并到根目录 `.env`；系统已有环境变量优先，不会自动被文件覆盖。

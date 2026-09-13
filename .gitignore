@@ -1,11 +1,12 @@
 node_modules/
 .env
-lessons/14-capstone/output-report.md
+02_agents/langchain/lessons/14-capstone/output-report.md
 *.log
 .DS_Store
 Thumbs.db
+.tmp/
 
 # 课程运行时生成的数据
-lessons/*/data/
-mcp/lessons/*/data/
-mcp/.mcp.json
+02_agents/langchain/lessons/*/data/
+04_mcp/lessons/*/data/
+04_mcp/.mcp.json

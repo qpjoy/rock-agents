@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Rock Agents · AI 学习手册</title><style>/* SITE_CSS */</style></head>
+<body>
+<a class="skip" href="#reading">跳到正文</a>
+<header class="topbar"><a class="brand" href="#page=home"><span class="brand-icon">R</span><strong>Rock Agents</strong><span class="brand-sub">AI 学习手册</span></a><div class="top-actions"><a id="progress-text" href="#page=home&amp;heading=journey" aria-label="查看总览进度"></a><button id="theme" aria-label="切换深浅主题">深色</button><button id="menu" aria-expanded="false" aria-controls="sidebar">目录</button></div></header>
+<div class="shell"><aside id="sidebar"><div class="search-wrap"><label for="search">查找课程或知识点</label><input type="search" id="search" placeholder="试试 RAG、记忆、MCP…" autocomplete="off"><span id="search-status" aria-live="polite"></span></div><nav id="navigation" aria-label="课程目录"></nav><div class="sidebar-note">先理解生活场景，再观察流程。<br>每个技术系列独立学习。</div></aside>
+<main id="reading" tabindex="-1"><div id="page"></div></main></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="concept-actions" role="dialog" aria-labelledby="concept-title" hidden><div class="assistant-header"><strong id="concept-title"></strong><button id="concept-close" aria-label="关闭概念操作">关闭</button></div><p id="concept-description"></p><div id="concept-links"></div><div class="assistant-actions"><button id="concept-search">查教材</button><button id="concept-ask">准备提问</button></div><small>选择具体操作才会跳转；准备提问不会立即调用模型。</small></section>
+<button id="ask-selection" hidden>解释选中文字</button>
+<button id="assistant-toggle" aria-controls="assistant-panel" aria-expanded="false">学习答疑</button>
+<section id="assistant-panel" role="dialog" aria-labelledby="assistant-title" hidden>
+  <div class="assistant-header"><strong id="assistant-title">学习答疑</strong><button id="assistant-close" aria-label="关闭答疑">关闭</button></div>
+  <p class="assistant-hint">查教材不联网。点击“问模型”才发送问题、划词、本章标题和最近对话，可能产生用量。答案需核对。</p>
+  <p id="assistant-status" role="status">可先搜索本地教材。</p>
+  <label for="assistant-selection">选中文字（可修改）</label><input id="assistant-selection" maxlength="1000" placeholder="在正文选词，或在这里输入名词">
+  <div id="assistant-messages" role="log" aria-live="polite"></div>
+  <form id="assistant-form"><label for="assistant-question">你的问题</label><textarea id="assistant-question" maxlength="1000" rows="2" placeholder="例如：Skill 和工具有什么区别？" required></textarea><div class="assistant-actions"><button type="button" id="assistant-search">查教材</button><button type="submit" id="assistant-send" class="primary">问模型</button><button type="button" id="assistant-cancel" hidden>停止</button><button type="button" id="assistant-clear">清空</button></div></form>
+</section>
+<noscript>请启用 JavaScript 以浏览本地教材。原始教材也可在仓库 README.md 中阅读。</noscript>
+<script id="course-data" type="application/json">/* SITE_DATA */</script><script>/* SITE_JS */</script>
+</body></html>
