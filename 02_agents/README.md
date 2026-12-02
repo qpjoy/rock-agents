@@ -10,6 +10,7 @@ Agent 像处理一张办事清单的助手：先看需求，再选择工具，�
 
 | 阶段 | 课程范围 | 阶段验收 |
 |---|---|---|
+| 手写地基 | 从零手写 00–04 | 自己写出模型请求、工具执行器和带停止条件的循环 |
 | 框架入门 | LangChain 00–05 | 用自己的话解释消息、工具、Agent 循环 |
 | 记忆与检索 | LangChain 06–08 | 分清会话历史与检索资料，指出回答依据 |
 | 编排与协作 | LangChain 09–14 | 画出状态、分支、人工审核与恢复流程 |
@@ -20,8 +21,11 @@ Agent 像处理一张办事清单的助手：先看需求，再选择工具，�
 
 | 系列 | 先看哪里 | 主要阅读路径 |
 |---|---|---|
+| [从零手写 Agent](from-scratch/README.md) | 00–04：裸 HTTP 请求、工具说明书、执行器与循环 | 循环 → 流式与结构化 → 记忆与检索 → 规划与拆分 → 审批、稳定性、评测 → 自己的框架 |
 | [LangChain / LangGraph](langchain/README.md) | 00–05：模型消息、工具调用与第一个 Agent | 手写循环 → 框架封装 → RAG → 编排 → 评测 |
 | [Claude Agent SDK](claude-agent-sdk/README.md) | 00–04：配置、消息流、规则与权限 | 工具 → MCP → hooks → 审批 → 会话 → 子 Agent |
+
+「从零手写」不装任何第三方库，只用 Node.js 自带的 `fetch`，而且**没有模型 Key 也能跑完 17 课**（自动切换到内置模拟模型，并在课程里明确标注）。它和框架系列不是替代关系：先手写一遍，再读框架，你看的就是「框架替我管了什么」，而不是「这个参数是什么意思」。
 
 LangChain 是社区框架系列；Claude SDK 是厂商系列。使用 LangChain 调用某个厂商的模型，不等于学习该厂商的 Agent SDK。当前没有独立 GPT / OpenAI Agent SDK 系列；未来新增时放在这里独立成系列，不能用兼容接口课程冒充。
 
@@ -30,12 +34,14 @@ LangChain 是社区框架系列；Claude SDK 是厂商系列。使用 LangChain 
 从仓库根目录运行：
 
 ```bash
-npm run lesson -- langchain     # 列出本系列
+npm run lesson -- scratch       # 列出「从零手写」系列
+npm run lesson -- scratch 04    # 20 行写出 Agent 循环
+npm run lesson -- langchain     # 列出 LangChain 系列
 npm run lesson -- langchain 04  # 手写工具循环
 npm run lesson -- claude        # 列出 Claude 系列
 ```
 
-初学者先选 LangChain，完成一条线再比较另一条，避免同时记两套 API。熟悉 Node.js 的读者可以对比两个系列中工具声明、消息事件和权限控制的实现。
+想弄清原理的读者先走「从零手写 00–04」，再选一个框架系列；只想尽快搭出产品的读者可以直接从 LangChain 00 开始，遇到「为什么」再回来。完成一条线再比较另一条，避免同时记两套 API。熟悉 Node.js 的读者可以对比两个系列中工具声明、消息事件和权限控制的实现。
 
 完成标准：能区分“模型想调用工具”和“程序真的执行工具”；能解释为何需要限制循环次数、检查参数以及确认高影响操作。
 

@@ -4,15 +4,15 @@
 
 ## 选一条适合自己的阅读路线
 
-**没有开发经验**：从 00 起步，依次完成基础导读 → JavaScript 小练习 → 提示词与模型请求 → Skill 操作说明 → 工具与 Agent 循环。能独立解释输入、执行和结果后，再进入 LangChain 00–05。不必一开始就理解框架源码。
+**没有开发经验**：从 00 起步，依次完成基础导读 → JavaScript 小练习 → 提示词与模型请求 → Skill 操作说明 → 工具与 Agent 循环。能独立解释输入、执行和结果后，先走 [从零手写 Agent 00–04](02_agents/from-scratch/README.md)（不需要模型 Key），再进入 LangChain 00–05。不必一开始就理解框架源码。
 
-**熟悉 Node.js**：快速浏览配置和概念，按“手写工具循环 → 框架封装 → 检索实现 → 状态编排 → 评测”读源码。原有 63 节课程及源码保留，不需要从术语解释重新学起。
+**熟悉 Node.js**：直接从 [从零手写 Agent](02_agents/from-scratch/README.md) 开始，17 课把模型请求、工具执行器、循环、记忆、检索、规划、审批、稳定性、可观测与评测各写一遍，最后装成自己的 `createAgent()` 和命令行智能体；然后按“框架封装 → 检索实现 → 状态编排 → 评测”读其他系列源码。全部 80 节课程及源码保留，不需要从术语解释重新学起。
 
 | 顺序 | 学什么 | 日常比方 | 入口 |
 |---|---|---|---|
 | 00 | 运行环境、统一凭证、token | 服务钥匙与文字计量 | [从这里开始](00_start/README.md) |
 | 01 | 模型、工具、搜索与 RAG | 图书馆查规则再回答 | [基础概念与离线体验](01_foundations/README.md) |
-| 02 | 各系列的 Agent 实现 | 会选择工具的办事助手 | [Agent 系列](02_agents/README.md) |
+| 02 | 各系列的 Agent 实现 | 会选择工具的办事助手 | [Agent 系列](02_agents/README.md)：[从零手写](02_agents/from-scratch/README.md) / LangChain / Claude SDK |
 | 03 | 搜索与 RAG 的学习路径 | 找书、挑资料、开卷答题 | [检索导读](03_retrieval/README.md) |
 | 04 | 独立 MCP 协议系列 | 按统一规范借用工具 | [MCP 系列](04_mcp/README.md) |
 | 05 | 编排、审核、协作与交付 | 春游安排、岗位交接 | [进阶导读与离线体验](05_advanced/README.md) |
@@ -41,6 +41,8 @@ npm run lesson -- advanced --over-budget # 看超预算分支
 调用真实模型之前，按 [00 起步](00_start/README.md) 配置根目录 `.env` 并运行 `npm install`。
 
 ```bash
+npm run lesson -- scratch         # 列出「从零手写 Agent」课程（无需 Key）
+npm run lesson -- scratch 04      # 20 行写出 Agent 循环
 npm run lesson -- langchain       # 列出 LangChain 课程
 npm run lesson -- langchain 01    # 日常通知改写：真实模型调用
 npm run lesson -- claude          # 列出 Claude SDK 课程
@@ -57,6 +59,9 @@ npm run site                     # 本地学习地图：http://localhost:4399
 00_start/                  起步、统一配置说明与离线检查
 01_foundations/            基础概念、读代码入门与离线体验
 02_agents/
+  from-scratch/            从零手写 Agent 完整系列（17 课，零依赖，可离线）
+    lib/                   模型入口、模拟模型、工具箱、循环、trace 与 createAgent
+    agent.js               结业成果：命令行智能体
   langchain/               LangChain / LangGraph 完整系列（25 课）
     lessons/               包括该系列的 RAG、MCP 和编排
   claude-agent-sdk/        Claude SDK 完整系列（12 课，含 Python 对照）
@@ -69,6 +74,8 @@ scripts/                   统一运行、检查和学习地图
 docs/                      学习地图与内容维护规范
 .env.example               全项目配置模板
 ```
+
+从零手写系列不装第三方库，没有配置 `.env` 时自动使用内置模拟模型（`02_agents/from-scratch/lib/minillm.js`）：它的报文结构和真实接口一致，语言能力是模拟的，课程里都有标注。想体验真实模型的不确定性，配好根目录 `.env` 即可，课程代码不用改。17 课也都用真实模型（DeepSeek 兼容接口）跑过一遍，两种后端的差异单独列在[系列说明](02_agents/from-scratch/README.md)里 —— 比如工具调用不给结果会被接口直接拒收、思考模型要求回传 `reasoning_content`、模型不知道今天几号。
 
 **不能因为两课都讲 MCP 就移到一起**：LangChain 适配器与 Claude SDK 在语法、权限和能力上可能不同。未来新增 GPT / OpenAI SDK 或其他社区框架时，在 `02_agents` 下新增独立系列。模型兼容接口不等于厂商 Agent SDK。
 

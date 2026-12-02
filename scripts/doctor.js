@@ -28,6 +28,7 @@ else {
 const { BASE_URL, API_KEY, MODEL_NAME } = process.env;
 if (!BASE_URL || !API_KEY || !MODEL_NAME || API_KEY.includes("xxxx")) {
   bad(".env 未配置。请复制 .env.example 为 .env 并填入你的模型服务信息");
+  warn("想先不配置就上手：『从零手写 Agent』系列（npm run lesson -- scratch 00）会自动使用内置模拟模型，17 课都能跑完。");
   process.exit(1);
 }
 ok(`.env 已配置（${BASE_URL} / ${MODEL_NAME}）`);

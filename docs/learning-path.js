@@ -2,10 +2,11 @@
 const foundation = ['start', 'basics', 'javascript', 'prompt', 'skills', 'agent-loop', 'agents'];
 export function learningProfile(page) {
   const index = foundation.indexOf(page.id);
-  if (index >= 0) return { stage: index < 2 ? '起步认知' : index < 6 ? '框架前基础' : '选择分支', prerequisite: index ? foundation[index - 1] : null, next: foundation[index + 1] || 'langchain-00', depth: 1 };
+  if (index >= 0) return { stage: index < 2 ? '起步认知' : index < 6 ? '框架前基础' : '选择分支', prerequisite: index ? foundation[index - 1] : null, next: foundation[index + 1] || 'scratch-00', depth: 1 };
   if (!page.num) return { stage: page.id === 'advanced' ? '进阶导读' : '路线与参考', prerequisite: page.id === 'advanced' ? 'langchain-09' : null, depth: 1 };
   const n = Number(page.num);
   const stages = {
+    scratch: n <= 4 ? ['手写地基', 2] : n <= 6 ? ['体验与协议', 2] : n <= 9 ? ['记忆与知识', 2] : n <= 11 ? ['编排与协作', 3] : n <= 15 ? ['安全与运维', 3] : ['交付', 3],
     langchain: n <= 5 ? ['框架入门', 1] : n <= 8 ? ['记忆与检索', 2] : n <= 14 ? ['图编排与协作', 3] : ['扩展与工程实践', 3],
     claude: n <= 3 ? ['SDK 入门', 1] : n <= 6 ? ['工具与协议接入', 2] : ['权限与状态进阶', 3],
     search: n <= 3 ? ['搜索基础', 1] : n <= 9 ? ['搜索引擎与数据库', 3] : n <= 12 ? ['向量与混合检索', 2] : ['检索工程与 Agent', 3],
@@ -14,6 +15,7 @@ export function learningProfile(page) {
   const [stage, depth] = stages[page.series];
   let prerequisite = n ? `${page.series}-${String(n - 1).padStart(2, '0')}` : 'agent-loop';
   let next, preparation;
+  if (page.series === 'scratch' && n === 16) next = 'langchain-00';
   if(page.series==='search') {
     if(n===0)prerequisite='javascript';
     if(n===3)next='search-10';

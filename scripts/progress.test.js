@@ -6,7 +6,7 @@ const html=fs.readFileSync(new URL('../docs/index.html',import.meta.url),'utf8')
 const data=JSON.parse(html.match(/<script id="course-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 test('所有教学章节和小节都有测验，题目与正文锚点对应',()=>{
   const assessed=data.pages.filter(p=>p.assessment);
-  assert.equal(assessed.length,72);
+  assert.equal(assessed.length,89);
   const ids=new Set();
   for(const page of assessed){
     assert.equal(page.assessment.sections.length,page.toc.length);

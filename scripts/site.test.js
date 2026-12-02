@@ -18,7 +18,7 @@ test('框架前基础路线连续，所有小节有时间与有效先修',()=>{
 });
 test('全部系列课程都有独立章节、渲染正文、源码和图表数据',()=>{
   const lessons=data.pages.filter(p=>p.num);
-  assert.equal(lessons.length,63);
+  assert.equal(lessons.length,80);
   for(const p of lessons){assert.ok(p.html.includes('<h2'));assert.ok(p.visual.concepts.length>=3);assert.ok(p.visual.steps.length>=3);assert.ok(p.visual.question);assert.ok(data.sources[p.codePath]);assert.ok(p.command.startsWith(p.series));}
   assert.equal(new Set(data.pages.map(p=>p.id)).size,data.pages.length);
 });

@@ -33,6 +33,6 @@ Skill 告诉助手怎么做事；框架负责帮助程序组织执行。我们�
 3. 能用通知手册解释 Prompt、Skill 与 Tool 的区别。
 4. 能解释谁执行工具，以及为什么需要停止条件。
 
-尚不熟练就回对应小节练习。通过后，先学 [LangChain 00–05](../../02_agents/langchain/README.md)；完成这一段再学记忆与 RAG，之后才学图编排。熟悉 Node.js 的读者可先完成自检，再直接进入 [手写工具调用](../../02_agents/langchain/lessons/04-tool-calling/README.md)。其他系列是可选分支，不要求一次学完。
+尚不熟练就回对应小节练习。通过后推荐先走 [从零手写 Agent 00–04](../../02_agents/from-scratch/README.md)：不用装任何库、不需要模型 Key，把模型请求、工具执行器和执行循环自己写一遍；再学 [LangChain 00–05](../../02_agents/langchain/README.md)，看框架替你管了什么。完成这一段再学记忆与 RAG，之后才学图编排。其他系列是可选分支，不要求一次学完。
 
-下一站：[选择 Agent 系列](../../02_agents/README.md)。
+下一站：[选择 Agent 系列](../../02_agents/README.md)，或直接开始 [从零手写 Agent 第 00 课](../../02_agents/from-scratch/lessons/00-first-call/README.md)。

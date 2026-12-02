@@ -99,7 +99,7 @@ function journeyOverview() {
     }
     group.append(grid);holder.append(group);
   }
-  const next=DATA.pages.find(p=>p.assessment&&!done.has(p.id)&&chapterProgress(p,quizRecords).passed>0)||['start','basics','javascript','prompt','skills','agent-loop','agents','langchain-00'].map(id=>PAGES.get(id)).find(p=>!done.has(p.id));
+  const next=DATA.pages.find(p=>p.assessment&&!done.has(p.id)&&chapterProgress(p,quizRecords).passed>0)||['start','basics','javascript','prompt','skills','agent-loop','agents','scratch-00','langchain-00'].map(id=>PAGES.get(id)).find(p=>!done.has(p.id));
   if(next){const link=document.createElement('a');link.className='primary foundation-next';link.href=href(next.id);link.textContent='继续闯关：'+next.title;holder.append(link);}
   const foot=document.createElement('p');foot.className='muted';foot.textContent='旧版手动完成标记不计入测验通关。记录按当前网址保存，清除浏览器数据或换端口不会自动迁移；内容或题目更新后，受影响的关卡需重新核对。';holder.append(foot);
   return holder;
