@@ -1,5 +1,13 @@
 node_modules/
 .env
+.env.*
+!.env.example
+*.env.local
+# Langfuse 实验的本地配置、证书、上报包与运行记录
+/02_agents/observability/data/
+weather-client.tar.gz
+client.env
+stack.env
 .venv
 02_agents/langchain/lessons/14-capstone/output-report.md
 *.log
@@ -12,5 +20,8 @@ __pycache__
 # 课程运行时生成的数据
 02_agents/langchain/lessons/*/data/
 02_agents/from-scratch/lessons/*/data/
+02_agents/comic-studio/lessons/*/data/
+02_agents/comic-studio/data/
 04_mcp/lessons/*/data/
 04_mcp/.mcp.json
+/02_agents/document-qc/sprint/data/

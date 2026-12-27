@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文档质检 FDE · 面试前 60 分钟</title>
+<link rel="stylesheet" href="agent-day/sprint.css"><script type="module" src="agent-day/sprint.js"></script></head>
+<body>
+<header><div><a href="coach.html?set=project" id="brand"><b>R</b><span>Rock Agents</span></a><strong>FDE 面试冲刺</strong>
+<button id="timer">开始 60 分钟</button><button id="reset" hidden>重置</button></div></header>
+<div class="wrap">
+<aside>
+  <div class="row"><b>六项必备能力</b><small id="count"></small></div>
+  <progress id="bar" aria-label="已口述的主问" max="6" value="0"></progress>
+  <nav id="chapters"></nav>
+  <select id="mobile" aria-label="切换能力"></select>
+  <div id="extras"><button id="saved">复习标记</button><a href="document-qc.zip" download>项目源码 ↓</a><a href="coach.html?set=project">20 步项目实操 ↗</a></div>
+  <p class="muted">时间紧先讲六道主问。每章有三道延伸题，可按弱项选练。案例与数据均为教学用。</p>
+</aside>
+<main>
+  <div class="row"><b id="period"></b><button id="quick">六问速读</button></div>
+  <h1 id="heading">正在读取课程…</h1>
+  <nav id="units"></nav>
+  <section id="card" hidden>
+    <div class="row"><b id="label"></b><button id="mark">☆ 标记</button></div>
+    <h2 id="question"></h2>
+    <div class="answer"><div class="row"><b>面试示范回答</b><button id="hide">遮住答案</button></div><p id="answer"></p></div>
+    <h3>先弄懂原理</h3><p id="why"></p>
+    <details id="deep"><summary id="follow"></summary><p id="reply"></p></details>
+    <div class="note"><b>容易踩的坑</b><p id="fix"></p></div>
+    <div class="row"><h3>用 Python 验证</h3><a id="lab">关联项目步骤 ↗</a></div>
+    <p id="try"></p>
+    <div class="choices"><button id="fault">运行对照</button><button id="good" class="primary">运行改进版</button></div>
+    <p role="status" id="state"></p><div id="results"></div>
+    <details id="source"><summary>查看 Python 代码与复现命令</summary><pre id="code"></pre></details>
+    <div id="chat"><h3>随时追问</h3>
+    <div id="turns"></div>
+    <textarea id="text" rows="3" maxlength="4000" aria-label="提问或作答" placeholder="例如，能用这次运行的输出，再解释一遍吗？"></textarea>
+    <div class="choices"><button id="ask" class="primary">追问 AI</button><button id="review">点评我的回答</button><button id="cancel" hidden>取消</button></div>
+    <p id="msg" role="status"></p><small id="privacy">示范和实验不调用付费模型。主动提问会发送本题、实验节选及最近三轮对话，按模型服务商规则计费。请勿输入客户信息。</small></div>
+  </section>
+  <div class="dock"><button id="jump">追问 AI</button><button id="done">已口述</button><button id="next" class="primary">下一主问 →</button></div>
+</main></div>
+<dialog><div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div><div id="list"></div></dialog>
+</body></html>

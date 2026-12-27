@@ -7,14 +7,17 @@ import "../lib/load-env.js";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const tracks = {
   start: "00_start", basics: "01_foundations", advanced: "05_advanced",
-  scratch: "02_agents/from-scratch/lessons",
+  enterprise: "02_agents/enterprise-lab/lessons",
+  observe: "02_agents/observability/lessons",
+  scratch: "02_agents/from-scratch/lessons", comic: "02_agents/comic-studio/lessons",
   langchain: "02_agents/langchain/lessons", claude: "02_agents/claude-agent-sdk/lessons",
   search: "03_retrieval/search/lessons", mcp: "04_mcp/lessons",
 };
 let [track, number, ...args] = process.argv.slice(2);
 if (track && /^\d+$/.test(track)) { number = track; track = "langchain"; }
 if (!track) {
-  console.log("学习顺序：start → basics → scratch → langchain / claude → search → mcp → advanced\n示例：npm run lesson -- start\n      npm run lesson -- langchain 01\n列出分支课程：npm run lesson -- search");
+  console.log("Agent 观测实战：npm run lesson -- observe");
+  console.log("学习顺序：start → basics → scratch → langchain / claude → enterprise（企业采购助手）/ comic（项目实战）→ search → mcp → advanced\n示例：npm run lesson -- start\n      npm run lesson -- langchain 01\n      npm run lesson -- enterprise 00\n      npm run lesson -- comic 00\n列出分支课程：npm run lesson -- search");
   process.exit(0);
 }
 if (!Object.hasOwn(tracks, track)) {

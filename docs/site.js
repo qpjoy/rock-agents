@@ -36,12 +36,30 @@ $('#search').addEventListener('input',navigation);
 
 function card(id,number,title,text){return `<a class="card" href="${href(id)}"><small>${esc(number)}</small><span class="arrow">↗</span><h3>${esc(title)}</h3><p>${esc(text)}</p></a>`;}
 function home(){
-  return `<section class="hero"><div class="eyebrow">LEARN BY SEEING · 看懂，再动手</div><h1>从一个日常问题，<br>看懂 AI 怎样工作。</h1><p class="lede">模型怎么回答，助手怎么调用工具，资料怎么变成依据？先看图理解，再阅读教程、运行 Node.js 案例。零基础和源码阅读，都有清楚的入口。</p><div class="hero-actions"><a class="primary" href="${href('start')}">从零开始学习 →</a><a class="card-link" href="${href('scratch-04')}">已有 Node.js 基础，直接手写 Agent 循环</a></div><div class="chips"><span class="chip">80 节系列课程</span><span class="chip">每课配知识图与流程图</span><span class="chip">本地阅读 · 无需 API Key</span></div></section><div class="section-title"><h2>先走一遍整体路线</h2><span>主题导读关联知识，系列保留各自实现</span></div><div class="path-map">${[['start','00 起步','环境、钥匙与 token'],['basics','01 基础','从图书馆问答理解 AI'],['agents','02 Agent','选择一个技术系列'],['retrieval','03 检索','找到资料，再据此回答'],['mcp','04 MCP','认识工具之间的协议'],['advanced','05 进阶','编排、审核与协作']].map(([id,title,sub])=>`<a href="${href(id)}">${title}<small>${sub}</small></a>`).join('')}</div>${visualPanel()}<div class="section-title"><h2>进入一个完整技术系列</h2><span>同名功能不混用 API</span></div><div class="cards">${DATA.series.map((s,i)=>card(s.id,'系列 0'+(i+1),s.title,s.subtitle)).join('')}</div><div class="study-note"><strong>这三个概念先分开</strong>搜索负责找资料；RAG 让模型参考资料回答；Agent 根据结果决定下一步。MCP 是连接工具的协议，编排是安排工作步骤。它们会配合，但不是同一个东西。</div>${archifyPanel()}${reader()}`;
+  return `<section class="hero"><div class="eyebrow">LEARN BY SEEING · 看懂，再动手</div><h1>从一个日常问题，<br>看懂 AI 怎样工作。</h1><p class="lede">模型怎么回答，助手怎么调用工具，资料怎么变成依据？先看图理解，再阅读教程、运行 Node.js 案例。零基础和源码阅读，都有清楚的入口。</p><div class="hero-actions"><a class="primary" href="${href('start')}">从零开始学习 →</a><a class="card-link" href="${href('scratch-04')}">已有 Node.js 基础，直接手写 Agent 循环</a><a class="card-link" href="${location.protocol==='file:'?'agent-day.html':'coach.html'}">Agent 一日冲刺 · 逐题陪练 →</a><a class="card-link" href="interview.html">Agent 面试练习 · 12 题 →</a></div><div class="chips"><span class="chip">${DATA.pages.filter(page=>page.num).length} 节系列课程</span><span class="chip">每课配知识图与流程图</span><span class="chip">本地阅读 · 无需 API Key</span></div></section><div class="section-title"><h2>先走一遍整体路线</h2><span>主题导读关联知识，系列保留各自实现</span></div><div class="path-map">${[['start','00 起步','环境、钥匙与 token'],['basics','01 基础','从图书馆问答理解 AI'],['agents','02 Agent','选择一个技术系列'],['retrieval','03 检索','找到资料，再据此回答'],['mcp','04 MCP','认识工具之间的协议'],['advanced','05 进阶','编排、审核与协作']].map(([id,title,sub])=>`<a href="${href(id)}">${title}<small>${sub}</small></a>`).join('')}</div>${visualPanel()}<div class="section-title"><h2>进入一个完整技术系列</h2><span>同名功能不混用 API</span></div><div class="cards">${DATA.series.map((s,i)=>card(s.id,'系列 0'+(i+1),s.title,s.subtitle)).join('')}</div><div class="study-note"><strong>这三个概念先分开</strong>搜索负责找资料；RAG 让模型参考资料回答；Agent 根据结果决定下一步。MCP 是连接工具的协议，编排是安排工作步骤。它们会配合，但不是同一个东西。</div>${archifyPanel()}${reader()}`;
 }
 
 function architectureGraph(){return {labels:['命令与问题','Node.js 运行器','根目录配置','所属技术系列','工具与资料','外部模型服务'],positions:[[35,25],[285,25],[535,25],[285,185],[35,345],[535,345]],edges:[[0,1,'输入'],[1,3,'启动'],[2,3,'读取'],[3,4,'按需使用'],[3,5,'按需调用']],width:770,height:460,caption:'结构示意：配置共用，LangChain、Claude SDK、搜索、MCP 的实现与依赖独立。离线体验不需要外部模型。'};}
 function workflowGraph(page){
   const labels=page.visual.steps;
+  if(page.id==='enterprise-00')return {
+    labels,positions:[[25,35],[285,35],[535,35],[535,225],[25,225]],
+    edges:[[0,1,'需求'],[1,2,'查询'],[2,3,'库存记录'],[3,1,'继续判断'],[1,4,'已有依据']],
+    width:770,height:365,caption:'用户提出的 8 台是需求量。助手收到只读工具查到的 3 台库存后，才有依据回答。'
+  };
+  if(page.id==='enterprise-02'||page.id==='enterprise-03'){
+    const policy=page.id==='enterprise-02';
+    return {
+      labels,positions:[[285,20],[285,155],[35,310],[535,310]],
+      edges:[[0,1,''],[1,2,policy?'有依据':'--approve ID'],[1,3,policy?'无依据':'--reject ID']],
+      width:770,height:430,caption:policy?'检索只提供候选条款。核对条款内容后，选择引用或说明缺少依据。':'同一个草稿只记录一项决定，重复批准沿用本地回执。练习不会向供应商下单。'
+    };
+  }
+  if(page.id==='enterprise-04')return {
+    labels,positions:[[285,20],[35,160],[535,160],[285,300],[285,440]],
+    edges:[[0,1,'查数量和价格'],[0,2,'查审批条件'],[1,3,'报价'],[2,3,'条款'],[3,4,'复核']],
+    width:770,height:545,caption:'两位专家各自处理一份任务，可以同时开始。主笔等两份结果到齐，再将报价与审批条款放进同一份报告。'
+  };
   if(page.id==='langchain-10')return {labels:['用户诉求','模型分类','对应窗口处理','整合最终结果'],positions:[[35,20],[285,20],[535,195],[35,195]],edges:[[0,1,'提交'],[1,2,'分类决定路由'],[2,3,'返回']],width:770,height:325,caption:'分类会选择一个处理窗口，而非依次执行所有窗口。具体分类枚举和窗口节点见本课源码。'};
   if(page.id==='langchain-04')return {labels:['用户问题','模型判断','执行工具','结果写回','最终回答'],positions:[[25,35],[285,35],[535,35],[535,225],[25,225]],edges:[[0,1,'消息'],[1,2,'需要工具'],[2,3,'执行结果'],[3,1,'继续判断'],[1,4,'无需工具']],width:770,height:365,caption:'实际工具循环的简化图：模型决定请求，程序执行；结果回到模型。仍需设置循环上限。'};
   if(page.id==='advanced')return {labels:['登记人数与单价','核算预算','等待老师审批','退回修改方案'],positions:[[285,20],[285,145],[35,300],[535,300]],edges:[[0,1,'计算'],[1,2,'预算足够'],[1,3,'超出预算']],width:770,height:420,caption:'两个结果是互斥分支。离线 demo 在等待审批或退回修改处结束，没有替老师批准。'};
@@ -81,7 +99,23 @@ function chapter(){
   const s=DATA.series.find(s=>s.id===current.series);
   const family=DATA.pages.filter(p=>p.series===current.series&&p.num);
   const index=family.findIndex(p=>p.id===current.id);
-  return `<div class="breadcrumb"><a href="${href('home')}">学习手册</a><span>/</span>${s?`<a href="${href(s.id)}">${esc(s.title)}</a><span>/</span>`:''}<span>${esc(current.num?'第 '+current.num+' 课':current.group)}</span></div><div class="eyebrow">${esc(current.group)}${current.num?' · LESSON '+current.num:''}</div><h1>${esc(current.title)}</h1>${current.visual?`<p class="lede">${esc(current.visual.scenario)}</p>`:''}${current.command?`<div class="actions"><code id="run-command">npm run lesson -- ${esc(current.command)}</code><button id="copy-command">复制运行命令</button></div><p class="muted" style="font-size:12px">在仓库根目录执行课程命令；右下角答疑只有主动提交后才调用模型。</p>`:''}${current.overview?`<div class="study-note"><strong>完整系列，独立实现</strong>${esc(s.subtitle)}。本系列的 MCP、RAG 和权限细节均在本系列内学习。</div><div class="series-list">${family.map(p=>`<a class="lesson-link" href="${href(p.id)}"><span class="num">${p.num}</span>${esc(p.title)}${done.has(p.id)?' ✓':''}</a>`).join('')}</div>`:''}${visualPanel()}${['langchain-04','agents'].includes(current.id)?archifyPanel():''}${current.visual?`<div class="study-note"><strong>带着这个问题往下读</strong>${esc(current.visual.question)}</div>`:''}${reader()}${current.num?`<div class="pager">${index>0?`<a href="${href(family[index-1].id)}">← ${esc(family[index-1].title)}</a>`:'<span></span>'}${index<family.length-1?`<a href="${href(family[index+1].id)}">${esc(family[index+1].title)} →</a>`:''}</div>`:''}`;
+  return `<div class="breadcrumb"><a href="${href('home')}">学习手册</a><span>/</span>${s?`<a href="${href(s.id)}">${esc(s.title)}</a><span>/</span>`:''}<span>${esc(current.num?'第 '+current.num+' 课':current.group)}</span></div><div class="eyebrow">${esc(current.group)}${current.num?' · LESSON '+current.num:''}</div><h1>${esc(current.title)}</h1>${current.visual?`<p class="lede">${esc(current.visual.scenario)}</p>`:''}${current.command?`<div class="actions"><code id="run-command">npm run lesson -- ${esc(current.command)}</code><button id="copy-command">复制运行命令</button></div><p class="muted" style="font-size:12px">在仓库根目录执行课程命令；右下角答疑只有主动提交后才调用模型。</p>`:''}${current.id==='enterprise-00'?`<button class="primary stock-open" id="stock-open" aria-haspopup="dialog">打开交互图解 · 跟着消息读源码 →</button>`:''}${current.overview?`<div class="study-note"><strong>完整系列，独立实现</strong>${esc(s.subtitle)}。本系列的 MCP、RAG 和权限细节均在本系列内学习。</div><div class="series-list">${family.map(p=>`<a class="lesson-link" href="${href(p.id)}"><span class="num">${p.num}</span>${esc(p.title)}${done.has(p.id)?' ✓':''}</a>`).join('')}</div>`:''}${visualPanel()}${['langchain-04','agents'].includes(current.id)?archifyPanel():''}${current.visual?`<div class="study-note"><strong>带着这个问题往下读</strong>${esc(current.visual.question)}</div>`:''}${reader()}${current.num?`<div class="pager">${index>0?`<a href="${href(family[index-1].id)}">← ${esc(family[index-1].title)}</a>`:'<span></span>'}${index<family.length-1?`<a href="${href(family[index+1].id)}">${esc(family[index+1].title)} →</a>`:''}</div>`:''}`;
+}
+function openStockLesson(){
+  const modal=document.createElement('dialog');
+  modal.className='stock-lesson';
+  modal.setAttribute('aria-label','库存助手交互图解');
+  const frame=document.createElement('iframe');
+  frame.title='第 00 课 · 交互式消息时序图';
+  frame.sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox';
+  const close=e=>{if(e.source===frame.contentWindow&&e.data==='stock-close')modal.close();};
+  window.addEventListener('message',close);
+  modal.addEventListener('close',()=>{window.removeEventListener('message',close);modal.remove();},{once:true});
+  modal.append(frame);
+  document.body.append(modal);
+  frame.srcdoc=DATA.stockLab.replace('<html lang="zh-CN">','<html lang="zh-CN" data-theme="'+document.documentElement.dataset.theme+'">');
+  modal.showModal();
+  frame.focus();
 }
 function render(){
   const params=new URLSearchParams(location.hash.slice(1)),id=params.get('page')||'home';
@@ -94,6 +128,7 @@ function render(){
   if(source){$('#page').innerHTML=Object.hasOwn(DATA.sources,source)?`<div class="source-head"><a href="${href(current.id)}">← 返回本章</a><h2>${esc(source)}</h2><button id="copy-source">复制源码</button></div><p class="muted">源码只用于阅读，不在浏览器执行。</p><pre><code>${esc(DATA.sources[source])}</code></pre>`:`<h1>源码未包含在教材中</h1><a href="${href(current.id)}">返回本章</a>`;$('#copy-source')?.addEventListener('click',()=>copy(DATA.sources[source]));}
   else{
     $('#page').innerHTML=current.id==='home'?home():chapter();draw();
+    $('#stock-open')?.addEventListener('click',openStockLesson);
     $('#show-source')?.addEventListener('click',()=>location.hash=href(current.id,{source:current.codePath}));
     $('#copy-command')?.addEventListener('click',()=>copy('npm run lesson -- '+current.command));
     $('#print')?.addEventListener('click',()=>window.print());

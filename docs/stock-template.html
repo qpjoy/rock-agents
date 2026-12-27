@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>DeepSeek 怎么知道该用哪个工具？ · Rock Agents</title>
+<style>/* LAB_CSS */</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-row">
+    <div class="brand"><span class="brandmark">R</span>Rock Agents</div>
+    <span class="divider"></span><span class="crumb">企业采购助手</span>
+    <span class="lesson">第 00 课</span>
+    <div class="spacer"></div>
+    <button id="theme" class="ico" aria-label="切换深浅主题" title="切换深浅主题"></button>
+    <a class="back" id="back" href="./index.html#page=enterprise-00"><span aria-hidden="true">←</span> 返回课程</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="headline">
+    <div><h1>DeepSeek 怎么知道该用哪个工具？</h1>
+    <p>跟着库存助手走一遍。模型提出调用请求，Node.js 负责检查和执行。</p></div>
+    <div class="scenario"><label for="case">实验场景</label>
+    <select id="case">
+      <option value="monitor">显示器 · 正常查询</option>
+      <option value="keyboard">键盘 · 换个商品</option>
+      <option value="headphone">耳机 · 零库存</option>
+      <option value="unclear">商品不明确 · 追问</option>
+      <option value="forbidden">未授权调用 · 故障注入</option>
+    </select></div>
+  </section>
+  <section class="player" aria-label="库存助手执行回放">
+    <div class="question">
+      <span class="q-label"><span data-icon="bubble"></span>提问</span>
+      <strong id="question"></strong>
+      <span class="badge"><i></i>离线模拟</span>
+    </div>
+    <div class="split">
+      <div class="map">
+        <div class="map-title"><h2>消息时序图</h2><span>点击任一步查看详情</span></div>
+        <div id="actors"></div>
+        <div id="flow" aria-label="从上到下阅读消息"></div>
+        <div id="totals"></div>
+      </div>
+      <section class="inspector">
+        <div id="explain" aria-live="polite" aria-atomic="true"></div>
+        <div class="switcher">
+          <button id="src" aria-pressed="true"><span data-icon="code"></span>对应源码</button>
+          <button id="json" aria-pressed="false"><span data-icon="braces"></span>消息 JSON</button>
+          <div class="spacer"></div><button id="expand" class="ico" title="放大查看" aria-label="放大查看"><span data-icon="expand"></span></button>
+        </div>
+        <div class="editor">
+          <div class="filename"><span id="file"></span><button id="copy" aria-label="复制当前内容" title="复制当前内容"></button></div>
+          <pre id="code" tabindex="0"></pre>
+        </div>
+      </section>
+    </div>
+    <div class="bar" id="controls">
+      <button class="ico" id="reset" aria-label="回到第一步" title="回到第一步"><span data-icon="reset"></span></button>
+      <button id="auto"><span data-icon="play"></span>自动播放</button>
+      <span class="counter" id="count"></span>
+      <div id="dots"></div>
+      <button id="prev"><span data-icon="prev"></span>上一步</button>
+      <button id="next" class="primary">下一步<span data-icon="next"></span></button>
+    </div>
+  </section>
+  <div class="footnote"><span data-icon="info"></span><span>请求由课程代码组装，模型回复由模拟器生成。库存查询和校验在构建时实际执行。浏览本页不联网，也不需要 Key。</span></div>
+  <section class="lesson-block" id="toolbox">
+    <div class="heading"><span>01</span><h2>模型能看到什么？</h2></div>
+    <p>第 00 课只开放了 <code>stock</code>。点击前四个字段和最后的本地实现，对照发给模型的内容和留在本机的代码。</p>
+    <div class="anatomy">
+      <div id="fields"></div><article id="field-info" aria-live="polite"></article>
+    </div>
+  </section>
+  <section class="lesson-block">
+    <div class="heading"><span>02</span><h2>再多一个工具，怎么选？</h2></div>
+    <p>借用第 01 课的报价工具做一道判断题。根据当前消息，选出合理的下一步。</p>
+    <div class="quiz">
+      <div class="quizline"><b id="qnum"></b><strong id="prompt"></strong></div>
+      <div id="answers"></div>
+      <div class="quizline feedback"><span id="feedback" aria-live="polite">先判断已有信息是否足够，再选工具。</span>
+        <button id="another">换一题<span data-icon="next"></span></button></div>
+    </div>
+  </section>
+  <section class="lesson-block">
+    <div class="heading"><span>03</span><h2>自己在终端跑一次</h2></div>
+    <p>在 rock-agents 根目录执行。第一条使用本地模拟器，第二条用项目的 DeepSeek 配置发送问题和工具信息，会消耗 API 额度。</p>
+    <div id="commands"></div>
+  </section>
+  <footer><span>Rock Agents · 企业采购助手 00</span><a href="https://api-docs.deepseek.com/zh-cn/guides/tool_calls/" target="_blank" rel="noopener noreferrer">DeepSeek 工具调用文档 ↗</a></footer>
+</main>
+<dialog id="viewer" aria-label="源码与报文详情">
+  <div class="dialog-top"><strong id="dialog-title"></strong><select aria-label="选择源码文件" id="filepicker"></select>
+    <div class="spacer"></div><button class="ico" id="close" aria-label="关闭"><span data-icon="close"></span></button></div>
+  <pre id="full" tabindex="0"></pre>
+</dialog>
+<script id="payload" type="application/json">/* LAB_DATA */</script>
+<script>/* LAB_JS */</script>
+</body>
+</html>

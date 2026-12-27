@@ -6,6 +6,9 @@ export function learningProfile(page) {
   if (!page.num) return { stage: page.id === 'advanced' ? '进阶导读' : '路线与参考', prerequisite: page.id === 'advanced' ? 'langchain-09' : null, depth: 1 };
   const n = Number(page.num);
   const stages = {
+    observe: [null, ['观测导读', 1], ['单机部署', 2], ['上报与回查', 2], ['诊断与核算', 3], ['回归与交接', 3]][n],
+    enterprise: [['只读工具', 1], ['预算核验', 1], ['制度检索', 2], ['人工审批', 2], ['专家协作', 3]][n],
+    comic: n <= 2 ? ['项目起步', 2] : n <= 4 ? ['并行与状态', 3] : n <= 7 ? ['质量与审核', 3] : ['交付与运维', 3],
     scratch: n <= 4 ? ['手写地基', 2] : n <= 6 ? ['体验与协议', 2] : n <= 9 ? ['记忆与知识', 2] : n <= 11 ? ['编排与协作', 3] : n <= 15 ? ['安全与运维', 3] : ['交付', 3],
     langchain: n <= 5 ? ['框架入门', 1] : n <= 8 ? ['记忆与检索', 2] : n <= 14 ? ['图编排与协作', 3] : ['扩展与工程实践', 3],
     claude: n <= 3 ? ['SDK 入门', 1] : n <= 6 ? ['工具与协议接入', 2] : ['权限与状态进阶', 3],
@@ -15,7 +18,11 @@ export function learningProfile(page) {
   const [stage, depth] = stages[page.series];
   let prerequisite = n ? `${page.series}-${String(n - 1).padStart(2, '0')}` : 'agent-loop';
   let next, preparation;
+  if (page.series === 'observe' && n === 1) prerequisite = 'scratch-14';
   if (page.series === 'scratch' && n === 16) next = 'langchain-00';
+  if (page.series === 'langchain' && n === 24) next = 'comic-00';
+  // 漫剧工坊是项目实战：先学完 LangGraph 的图编排与人工审核再进来
+  if (page.series === 'comic' && n === 0) prerequisite = 'langchain-12';
   if(page.series==='search') {
     if(n===0)prerequisite='javascript';
     if(n===3)next='search-10';

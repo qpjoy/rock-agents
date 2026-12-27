@@ -4,15 +4,33 @@
 
 ## 选一条适合自己的阅读路线
 
+**想给 Agent 接入 Langfuse**，从[观测实战五课](02_agents/observability/README.md)开始。用“杭州明天要带伞吗”练习上报、回查、定位日期错位和验证修复。[按 IP 部署到服务器](02_agents/observability/SERVER.md)后可直接在浏览器操作。只想在终端练习时，运行 `npm --prefix 02_agents/observability ci` 安装独立依赖，默认离线模拟，无需模型密钥。
+
+**只有一小时准备 FDE 面试**，运行 `npm run site` 后进入 [六项必备能力冲刺](http://localhost:4399/sprint.html)。先讲 6 道主问，再从 18 道延伸题里选薄弱项。也可直接读[六问速读](docs/面试速读.md)。完整实验安装方法见[质检项目说明](02_agents/document-qc/README.md)。
+
+**从零做文档质检 Agent**，运行 `npm run site` 后打开 [20 步项目实操](http://localhost:4399/coach.html?set=project)。每一步都有预置讲解、真实 Python 运行和可选的 AI 追问。首次部署请按[项目说明](02_agents/document-qc/README.md)在项目子目录安装依赖。[下载源码和样本](docs/document-qc.zip)或[阅读讲义](docs/document-qc.md)。更新源码或课程后用 `python3 scripts/package-document-qc.py` 重建这两份文件，更新容器需重新构建镜像。
+
+**准备 FDE 前线部署工程师面试**，运行 `npm run site`，进入 [FDE 面试 20 题](http://localhost:4399/coach.html?set=fde)。从客户调研练到文档解析、质检、Agent 与 RAG、私有部署和验收。每题有参考回答、面试得分点和一道预设追问。写下回答点“面试官点评”，在同一题继续回答面试官的问题。想自己提问时点“追问 AI”。也可以用“核对答案”在本地自评。[题库源文件](docs/agent-day/fde.json)和[完整讲义](docs/fde-20.md)可离线查看。
+
+**想穿插练习 100 道 Agent 题**，运行 `npm run site`，进入 [100 题混练](http://localhost:4399/coach.html?set=100)。每组 3 道单选加 7 道开放题。用“核对答案”在本地查看选项、参考结论和关键依据，用“AI 示范作答”查看模型示范，用“提交点评”评自己的答案。点击星号收藏题库答案或某次 AI 回复，另有“标记重练”。自答后核对或收到完整点评才计入混练进度。原课程记录单独保留。题库维护在 [mixed.json](docs/agent-day/mixed.json)，另有可打印的[题面和答案](docs/agent-100.md)。
+
+**想一天练完 Agent 开发常见问题**，运行 `npm run site` 后进入 [AI 逐题陪练](http://localhost:4399/coach.html)。每阶段按案例、10 组主问与追问、换题实战推进，每次学习 90 分钟，阶段间休息 30 分钟。也可双击[离线自测](docs/agent-day.html)或阅读[讲义](docs/agent-day.md)。
+
+陪练读取根目录 `.env` 的 `BASE_URL`、`API_KEY`、`MODEL_NAME`，接入 [OpenAI Chat Completions 兼容接口](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)。更换模型后重启学习站。打开页面不会调用模型，AI 示范、点评、提示和提问会按服务商规则计费。不同题可并行，同一页面同一步等待回复时防止重复提交。示范只提供当前题及其参考要点。其余请求提供当前题、用户输入和本步最近三轮的节选。追问附最近一次主问作答的节选，点评和答疑还会附当前参考要点。不要输入密钥或敏感材料。
+
+陪练记录保存在当前浏览器的当前站点。保持同一主机名和端口即可续练，清理站点数据前请导出。进度只统计已收到完整点评的步骤。点击“反馈问题”可以复制题号、链接和错误信息，手动粘贴到 Codex 反馈。题库源文件为 [course.json](docs/agent-day/course.json)，修改后重新运行 `npm run site` 生成讲义与自测页并重载陪练服务。
+
+**想动手做企业 Agent**，从 [企业采购助手五次迭代](02_agents/enterprise-lab/README.md) 开始。运行 `npm run lesson -- enterprise 00` 查看库存，一路学到带引用的制度问答、人工审批和多 Agent 分工。默认离线，加 `--live` 才调用 DeepSeek。
+
 **没有开发经验**：从 00 起步，依次完成基础导读 → JavaScript 小练习 → 提示词与模型请求 → Skill 操作说明 → 工具与 Agent 循环。能独立解释输入、执行和结果后，先走 [从零手写 Agent 00–04](02_agents/from-scratch/README.md)（不需要模型 Key），再进入 LangChain 00–05。不必一开始就理解框架源码。
 
-**熟悉 Node.js**：直接从 [从零手写 Agent](02_agents/from-scratch/README.md) 开始，17 课把模型请求、工具执行器、循环、记忆、检索、规划、审批、稳定性、可观测与评测各写一遍，最后装成自己的 `createAgent()` 和命令行智能体；然后按“框架封装 → 检索实现 → 状态编排 → 评测”读其他系列源码。全部 80 节课程及源码保留，不需要从术语解释重新学起。
+**熟悉 Node.js**：直接从 [从零手写 Agent](02_agents/from-scratch/README.md) 开始，17 课把模型请求、工具执行器、循环、记忆、检索、规划、审批、稳定性、可观测与评测各写一遍，最后装成自己的 `createAgent()` 和命令行智能体；然后按“框架封装 → 检索实现 → 状态编排 → 评测”读其他系列源码。全站共 100 节课程，不需要从术语解释重新学起。想直接看一条完整生产流水线长什么样，从 [漫剧工坊](02_agents/comic-studio/README.md) 开始。
 
 | 顺序 | 学什么 | 日常比方 | 入口 |
 |---|---|---|---|
 | 00 | 运行环境、统一凭证、token | 服务钥匙与文字计量 | [从这里开始](00_start/README.md) |
 | 01 | 模型、工具、搜索与 RAG | 图书馆查规则再回答 | [基础概念与离线体验](01_foundations/README.md) |
-| 02 | 各系列的 Agent 实现 | 会选择工具的办事助手 | [Agent 系列](02_agents/README.md)：[从零手写](02_agents/from-scratch/README.md) / LangChain / Claude SDK |
+| 02 | 各系列的 Agent 实现 | 会选择工具的办事助手 | [Agent 系列](02_agents/README.md)：[从零手写](02_agents/from-scratch/README.md) / LangChain / Claude SDK / [漫剧工坊](02_agents/comic-studio/README.md) |
 | 03 | 搜索与 RAG 的学习路径 | 找书、挑资料、开卷答题 | [检索导读](03_retrieval/README.md) |
 | 04 | 独立 MCP 协议系列 | 按统一规范借用工具 | [MCP 系列](04_mcp/README.md) |
 | 05 | 编排、审核、协作与交付 | 春游安排、岗位交接 | [进阶导读与离线体验](05_advanced/README.md) |
@@ -45,6 +63,9 @@ npm run lesson -- scratch         # 列出「从零手写 Agent」课程（无�
 npm run lesson -- scratch 04      # 20 行写出 Agent 循环
 npm run lesson -- langchain       # 列出 LangChain 课程
 npm run lesson -- langchain 01    # 日常通知改写：真实模型调用
+npm run lesson -- observe         # Agent 观测五课，03 先上报，04 再诊断
+npm run lesson -- enterprise 00   # 查库存 · 离线模拟，可加 --live
+npm run lesson -- comic 00        # 项目实战：一句话做成一条 MP4
 npm run lesson -- claude          # 列出 Claude SDK 课程
 npm run lesson -- search 00       # 搜索系列第一课
 npm run lesson -- mcp 00          # MCP 系列第一课
@@ -64,6 +85,11 @@ npm run site                     # 本地学习地图：http://localhost:4399
     agent.js               结业成果：命令行智能体
   langchain/               LangChain / LangGraph 完整系列（25 课）
     lessons/               包括该系列的 RAG、MCP 和编排
+  observability/           Langfuse 实战（5 课，LangGraph JS、OTel 与 Docker Compose）
+  enterprise-lab/          企业采购助手（5 课，共用 DeepSeek 与离线模式）
+  comic-studio/            漫剧工坊：LangGraph 项目实战（10 课，产出真实 MP4）
+    lib/                   数据契约、图、质量闭环、资产库、PNG 编码器、ffmpeg 封装
+    studio.js              结业成果：一条命令从一句话到成片
   claude-agent-sdk/        Claude SDK 完整系列（12 课，含 Python 对照）
 03_retrieval/
   search/                  独立搜索系列（16 课）

@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!quality.py
+!model.py
+!lab.py
+!rules.json
+!gold.json
+!samples/
+!samples/*/
+!samples/*/report.pdf
+!samples/*/assets.docx

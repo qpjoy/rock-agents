@@ -1,0 +1,34 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--green:#06695d;--paper:#fff;--ink:#163139;--muted:#516c71;--back:#f3f6f6;--line:#d9e4e3;--tint:#e6f5ef;--amber:#9b5720}
+body{font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--back);margin:0;overflow-wrap:anywhere}
+a,b{color:var(--green)}a{text-underline-offset:4px;font-weight:600;font-size:14px}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.wrap{max-width:1160px;margin:auto;padding:0 30px}
+header>div,.row,.choices,.dock,#extras,#brand{display:flex;align-items:center;gap:10px}
+header>div{height:64px}#brand{color:var(--ink);font-size:17px;text-decoration:none;margin-right:14px}
+#brand b{background:var(--green);color:white;border-radius:10px;padding:3px 12px}
+#timer{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--green)}
+.wrap{display:grid;grid-template-columns:264px minmax(0,1fr);gap:42px;margin-top:29px}
+aside{align-self:start;position:sticky;top:18px}.row{justify-content:space-between}
+small,.muted,#state{font-size:13px;color:var(--muted)}progress{width:100%;accent-color:var(--green);height:9px;margin:12px 0 17px;display:block}
+button,select,textarea{border-radius:9px;border:1px solid var(--line);color:var(--ink);background:white;padding:8px 12px;min-height:38px;cursor:pointer}
+button,select{font:600 14px/1.5 system-ui}button:hover,button[aria-current=true],button[aria-pressed=true]{color:var(--green);background:var(--tint);border-color:var(--green)}
+button:disabled{opacity:.55;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green)}
+#chapters button{display:flex;align-items:center;text-align:left;gap:10px;width:100%;padding:13px 8px;margin:5px 0;min-height:60px}
+#chapters button small{margin-left:auto;font-size:12px;white-space:nowrap}
+#extras{margin:16px 0;flex-wrap:wrap;justify-content:space-between}#mobile{display:none}
+h1,h2,h3,p{margin:0}h1{font-size:28px;margin:3px 0 14px}h2{font-size:21px;line-height:1.5;margin:9px 0 15px}h3{font-size:16px;margin:19px 0 6px}p{margin:7px 0 10px}
+#units{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}#units button{padding:10px 3px;font-size:13px}
+#card,dialog{padding:22px 28px;background:white;border:1px solid var(--line);border-radius:15px;min-width:0}
+.answer{padding:12px 18px;background:var(--tint);border-radius:10px;line-height:1.85}.answer button,#mark{min-height:30px;padding:5px 9px;font-size:13px}
+#label,#period,.answer b{font-size:14px}details{margin:12px 0}summary{cursor:pointer;color:var(--green);font-weight:600;font-size:15px}
+.note{border-left:3px solid #cd9659;padding:4px 0 4px 14px;margin:18px 0}.note b{color:var(--amber);font-size:14px}.note p{margin:0;font-size:15px}
+.choices{flex-wrap:wrap;margin:10px 0}pre{overflow:auto;background:#102c31;color:#dcf6ee;border-radius:10px;padding:16px;font-size:13px;line-height:1.65;max-height:470px}
+#results pre{white-space:pre-wrap;color:var(--ink);background:var(--back);margin:5px 0 14px}
+#chat{border-top:1px solid var(--line);margin-top:20px}#turns p{background:var(--tint);padding:10px 15px;white-space:pre-wrap;border-radius:10px}
+textarea{width:100%;font:inherit;cursor:text;resize:vertical;background:var(--back)}
+.dock{position:sticky;bottom:0;background:var(--back);padding:12px 0;justify-content:flex-end}#jump{margin-right:auto}#msg{color:var(--amber)}
+dialog{width:min(92vw,720px);max-height:85vh;color:inherit}dialog::backdrop{background:#183b4288}#list button{text-align:left;width:100%;margin:8px 0}
+@media(max-width:860px){.wrap{display:block;margin-top:12px}header>div,.wrap{padding-inline:14px}aside{position:static}#chapters,.muted,#brand span{display:none}#mobile{display:block;width:100%;font-size:15px}#extras{margin:7px 0 9px}progress{margin:6px 0 8px}#extras a{font-size:13px}button{min-height:42px}#card{padding:16px}header>div{height:55px}#brand{margin:0}h1{font-size:24px}}
+@media(max-width:560px){#units{grid-template-columns:1fr 1fr}#card{padding:13px}h2{font-size:19px}.answer{padding:11px 13px}.dock{gap:5px}button{padding:6px 8px;font-size:13px}header strong{font-size:14px}#timer{font-size:12px}header>div{gap:5px}#brand b{padding:1px 9px}#period,#label{font-size:12px}#extras{gap:6px}#extras a{font-size:12px}#extras button{font-size:12px}dialog{padding:14px}}
+@media(max-width:375px){#brand{display:none}.wrap{padding:0 9px}.dock button{padding-inline:6px}}

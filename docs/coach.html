@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 开发 · AI 逐题陪练</title>
+<link rel="stylesheet" href="agent-day/coach.css">
+<script type="module" src="agent-day/coach.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="index.html"><b>R</b><span>Rock Agents</span></a>
+  <strong>AI 逐题陪练</strong>
+  <a href="sprint.html" class="sprintEntry">面试冲刺</a>
+  <button class="right" id="connection">模型设置</button>
+  <a href="agent-day.html" class="link">口述自测 ↗</a>
+</div></header>
+<div id="startup" role="status">正在读取题库。若直接打开了文件，请先运行 npm run site，再访问 <a href="http://localhost:4399/coach.html">本地陪练页</a>。</div>
+<div id="layout" hidden>
+  <aside>
+    <nav class="sets" aria-label="选择题库">
+      <a id="course" href="coach.html">一日陪练</a>
+      <a id="mixed" href="coach.html?set=100">100 题混练</a>
+      <a id="fde" href="coach.html?set=fde">FDE 面试</a>
+    </nav>
+    <a id="project" href="coach.html?set=project">文档质检 Agent · 20 步实操 <span>→</span></a>
+    <div class="progress">
+      <div class="row"><strong id="progressName">今日进度</strong><span id="count"></span></div>
+      <progress id="meter" max="132" value="0" aria-label="获得点评的步骤数"></progress>
+      <small id="progressHelp">主问和追问分开计数。示范与答疑不计入。</small>
+    </div>
+    <div class="tools">
+      <button id="missed">继续未答</button><button id="flagged">待重练</button>
+      <button id="stars">★ 收藏答案</button><button id="pick">随机抽题</button>
+      <button id="export">导出记录</button><button id="feedback">反馈问题</button>
+    </div>
+    <nav id="stages" aria-label="题组"></nav>
+    <a href="agent-100.md" download class="handout" id="handout" hidden>下载 100 题及参考答案 ↓</a>
+    <p class="muted" id="saved">记录保存在当前浏览器</p>
+  </aside>
+  <main id="study">
+    <div class="row"><span id="period" class="accent"></span><span id="rest" class="muted"></span><button class="subtle" id="catalog" hidden>浏览 20 题</button></div>
+    <h1 id="title"></h1>
+    <div id="steps" aria-label="本阶段练习"></div>
+    <div id="warning" role="status" hidden></div>
+    <section class="sheet">
+      <div class="row"><strong class="accent" id="label"></strong><button class="subtle" id="flag" aria-pressed="false">标记重练</button></div>
+      <p id="parent"></p>
+      <h2 tabindex="-1" id="question"></h2>
+      <p id="case"></p>
+      <section id="lab" hidden>
+        <div class="labHeading"><b>动手试试</b><a id="interviewLink"></a></div>
+        <p id="experiment"></p>
+        <div class="labFields">
+          <label>样本<select id="sample">
+            <option value="draft">原稿</option><option value="history">历史附表</option>
+            <option value="fixed">修订稿</option><option value="variant">乙版</option>
+          </select></label>
+          <label>冲突判断<select id="policy">
+            <option value="scoped">核对批次与范围</option><option value="naive">只比数字</option>
+          </select></label>
+          <label>运行环境<select id="runner">
+            <option value="python">本机 Python</option><option value="docker">断网容器</option>
+          </select></label>
+        </div>
+        <div class="actions">
+          <button id="runLab" class="primary">运行本步</button>
+          <a id="pdf" target="_blank" rel="noopener">查看 PDF ↗</a><a id="docx" download>下载 Word ↓</a>
+        </div>
+        <details id="localCommand"><summary>在终端复现</summary><p>在下载的项目目录内运行。首次使用请先按 README 安装依赖或构建镜像。</p><pre></pre></details>
+        <p id="runState" role="status"></p>
+        <div id="runOutput" hidden>
+          <h3 id="runTitle"></h3>
+          <div id="runData"></div>
+          <button id="downloadReport" hidden>下载交付单 ↓</button>
+          <details id="source"><summary>查看本步 Python 源码</summary><pre></pre></details>
+        </div>
+      </section>
+      <details id="mainCode" hidden><summary>查看主问中的 Python 示例</summary><pre></pre></details>
+      <div id="options" role="radiogroup" aria-label="单选题选项" hidden></div>
+      <p id="verdict" role="status" hidden></p>
+      <details id="history" hidden><summary></summary><div id="past"></div></details>
+      <div id="latest" aria-live="polite"></div>
+      <button id="suggestion" hidden></button>
+      <p id="guide" class="muted" hidden></p>
+      <div class="row editor"><label for="text" id="prompt">你的回答</label><small id="size"></small></div>
+      <textarea id="text" rows="4" maxlength="6000" placeholder="先说你的判断，再给出依据。也可以写下疑问，点击“向老师提问”。"></textarea>
+      <div id="actions" class="actions">
+        <button id="check" hidden>核对答案</button>
+        <button id="answer" class="primary">提交点评</button>
+        <button id="solve">AI 示范作答</button>
+        <button id="hint">给我提示</button>
+        <button id="ask">向老师提问</button>
+      </div>
+      <div class="actions" id="pending" hidden><span role="status" id="loading"></span><button id="cancel">取消请求</button></div>
+      <p id="error" role="alert" hidden></p>
+      <p class="muted" id="privacy">AI 示范、点评、提示和提问按服务商计费。查看题库答案免费。</p>
+      <details id="key"><summary>查看题库参考答案</summary><div id="reference"></div></details>
+    </section>
+    <div class="row pager">
+      <button id="back">← 上一步</button>
+      <span class="muted" id="where"></span>
+      <button id="next" class="primary">下一步 →</button>
+    </div>
+    <p class="muted" id="help">每题下方两格依次代表主问和追问。跳过的步骤可在“未答”中找回。</p>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="row"><h2 id="dialogTitle"></h2><button id="close">关闭</button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="notice" hidden role="status"></div>
+</body>
+</html>

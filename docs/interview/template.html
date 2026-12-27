@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 面试练习 · Rock Agents</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到题目</a>
+<header><div class="bar">
+  <button class="square" id="menu" aria-label="打开题目目录" aria-expanded="false" aria-controls="rail"></button>
+  <a class="brand" href="index.html#page=home" title="返回学习手册"><b>R</b><strong>Rock Agents</strong></a>
+  <span class="divider"></span><span class="title">面试练习</span>
+  <div class="spacer"></div>
+  <div id="progress"></div>
+  <button id="export" aria-label="导出练习记录" title="导出 Markdown 练习记录"></button>
+  <button class="square" id="theme" aria-label="切换深浅主题"></button>
+</div></header>
+<div class="layout">
+  <button id="shade" hidden aria-label="收起题目目录" tabindex="-1"></button>
+  <aside id="rail" aria-label="题目目录">
+    <div class="row"><h2>面试题库</h2><span class="total">12 题</span><button id="close" class="square" aria-label="关闭目录"></button></div>
+    <label class="search"><span id="lens"></span><input type="search" placeholder="搜索题目或关键词" aria-label="搜索题目或关键词" autocomplete="off"></label>
+    <nav id="list"></nav>
+    <a class="back" href="index.html#page=home">← 返回学习手册</a>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" role="status" hidden></div>
+<script type="application/json" id="questions">/* QUESTIONS */</script>
+<script>/* APP */</script>
+</body></html>

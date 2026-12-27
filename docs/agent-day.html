@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 开发一日冲刺 · Rock Agents</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#152e37;--dim:#516971;--paper:white;--bg:#f4f7f7;--tint:#edf7f4;--a:#086a60;--green:#086a60;--active:#dcf1eb;--rule:#dbe5e5;--warm:#fff4da;--rust:#904e0f;--panel:#153840;--lift:0 4px 18px #12343106;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#e6f4f1;--dim:#b0c7cb;--paper:#162831;--bg:#102029;--tint:#193b3b;--a:#86dfc7;--active:#204d46;--rule:#345056;--warm:#413125;--rust:#ffc77e;--panel:#96e4d1}}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--a);text-underline-offset:3px}
+button,select{line-height:1.5;font-family:inherit;font-size:14px;font-weight:550;color:var(--ink);border-radius:9px;padding:8px 14px;min-height:38px;background:var(--paper);border:1px solid var(--rule);cursor:pointer}
+button:hover,select:hover,summary:hover{background:var(--tint);color:var(--a)}
+:focus-visible{outline:3px solid #cf8826;outline-offset:3px}
+button.primary{color:white;background:var(--green);border-color:transparent}
+button.primary:hover{background:#09544c}
+button:disabled{opacity:.5;cursor:default}
+h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:-.5px}h2{font-size:30px;line-height:1.38;letter-spacing:-.7px;margin:6px 0 8px}h3{font-size:22px;line-height:1.55;letter-spacing:-.25px;margin:8px 0 14px}
+small,.cap,.muted,aside p,#counts,#storage{font-size:14px;color:var(--dim)}
+header,.timebar{background:var(--paper);border-bottom:1px solid var(--rule)}
+.top,.shell,.timeinner{max-width:1216px;padding:0 36px;margin:auto}
+.top,.timeinner,.btns,.logo,.between,.steps{display:flex;align-items:center;gap:10px}.flex{flex:1}
+.top{height:68px}.logo{font-size:18px;text-decoration:none;color:var(--ink);letter-spacing:-.5px}.logo b{display:grid;place-items:center;background:var(--green);color:white;width:34px;height:34px;border-radius:10px;font-size:20px}.cap{border-left:1px solid var(--rule);padding-left:17px;margin-left:7px}
+#counts{margin-right:6px;font-variant-numeric:tabular-nums}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:54px;padding-top:32px;padding-bottom:126px}
+.intro{padding:0 10px 14px}.intro p{font-variant-numeric:tabular-nums}.meter{height:5px;border-radius:10px;background:var(--rule);margin:14px 0 5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--a)}
+#list{display:grid;gap:4px}.stage{display:grid;align-items:center;grid-template-columns:auto 1fr auto;column-gap:12px;padding:10px;min-height:66px;text-align:left;line-height:1.55;background:none;border:1px solid transparent}
+.stage .ord{font:600 13px/1.5 ui-monospace,monospace;border:1px solid var(--rule);padding:5px;border-radius:8px;background:var(--paper);color:var(--dim)}
+.stage small{display:block;font-size:12px;letter-spacing:.4px;font-weight:450}.stage .mini{font-size:11px;font-variant-numeric:tabular-nums;color:var(--dim)}
+.stage[aria-current],.dots button[aria-current]{background:var(--active);color:var(--a);border:1px solid var(--a)}
+.stage[aria-current] .ord{background:var(--green);color:white;border-color:var(--green)}
+.practice{display:flex;gap:8px;border-top:1px solid var(--rule);margin-top:14px;padding-top:16px}.practice button{flex:1}
+#storage{text-align:center;font-size:12px;margin-top:10px}.eyebrow{color:var(--a);font-size:13px;font-weight:650;letter-spacing:.7px;font-variant-numeric:tabular-nums}
+#head p{color:var(--dim);font-size:15px}#head{min-height:106px}
+#tabs{display:flex;border-bottom:1px solid var(--rule);margin:14px 0 22px;gap:24px}
+#tabs:empty{margin-top:0}#tabs button{min-height:46px;border:0;border-bottom:3px solid transparent;background:none;border-radius:0;color:var(--dim);padding:9px 3px;font-weight:600;font-size:15px}
+#tabs button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
+.card{background:var(--paper);box-shadow:var(--lift);border:1px solid var(--rule);border-radius:16px;padding:28px 32px}
+.card p{line-height:1.95}
+.btns{flex-wrap:wrap;margin-top:20px}.btns button{min-height:42px}
+.between{justify-content:space-between;flex-wrap:wrap}.steps{align-items:flex-start;gap:16px;border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}.steps b{color:var(--a);flex:none;font-size:15px;padding-top:3px}
+details{border-top:1px solid var(--rule);margin-top:20px;padding-top:12px}
+summary{cursor:pointer;color:var(--a);font-weight:600;padding:6px 0}
+details[open]>summary{margin-bottom:6px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px;padding:14px;border-radius:8px;color:var(--ink);background:var(--bg);user-select:all}
+.footrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px}.rest{color:var(--dim);font-size:14px}.links{font-size:14px;color:var(--dim);margin-top:18px}.links a{display:inline-block;margin:2px 16px 6px 0}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-bottom:14px}
+.dots button{padding:5px 0;font-variant-numeric:tabular-nums}.dots button[data-score="1"]{color:var(--rust);background:var(--warm)}.dots button[data-score="2"]{color:var(--a);background:var(--tint)}.dots button[aria-current]{outline:1px solid var(--a)}.dots span{font-size:11px}
+.answer,.follow{margin-top:16px;padding:14px 18px;background:var(--tint);border-radius:10px}.answer b{color:var(--a)}.follow{background:var(--bg)}
+textarea{resize:vertical;min-height:85px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:12px;font:inherit;border-radius:8px}
+.rubric{font-size:14px;color:var(--dim);margin-top:16px}.btns .chosen{color:var(--a);border:2px solid var(--a);background:var(--tint)}
+.timebar{border-bottom:none;border-top:1px solid var(--rule);position:fixed;bottom:0;left:0;right:0;z-index:2;padding-bottom:env(safe-area-inset-bottom)}
+.timeinner{min-height:68px;justify-content:center}
+.clockico{display:grid;color:var(--a)}#clock{font:600 22px/1 ui-monospace,monospace;margin:0 8px;color:var(--panel)}#clock.done{color:var(--rust)}
+dialog{max-width:min(92%,640px);max-height:86dvh;padding:26px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:16px}dialog::backdrop{background:#001e2a66}dialog h2{font-size:22px}dialog p{margin-top:14px}
+#notice{pointer-events:none;position:fixed;left:50%;bottom:95px;transform:translateX(-50%);border-radius:10px;padding:12px 20px;background:var(--ink);color:var(--paper);z-index:3;width:max-content;max-width:92%}
+@media(max-width:1020px){.top,.shell,.timeinner{padding-left:22px;padding-right:22px}.shell{grid-template-columns:235px minmax(0,1fr);gap:28px}.stage{gap:7px;padding:6px}.card{padding:22px}}
+@media(max-width:820px){.shell{display:block;padding-top:18px}.intro{padding:0}.intro p,.intro small{display:inline;font-size:13px}.intro small{margin-left:10px}.intro .meter,#storage:not(.err),.cap,#tickHint,.timeinner .flex{display:none}#list{margin-top:10px;grid-template-columns:repeat(3,1fr);gap:6px}.stage{display:block;text-align:center;font-size:14px;min-height:54px;border:1px solid var(--rule);padding:5px 0}.stage .mini,.stage .ord{display:none}.practice{margin:8px 0 18px;padding:0 0 14px;border:none;border-bottom:1px solid var(--rule)}.top{height:58px}.top,.timeinner{gap:7px}h2{font-size:24px}h3{font-size:20px}.headline{scroll-margin-top:14px}#head{min-height:0}#counts{display:none}#tabs{gap:16px;margin:8px 0 16px}button,select,.btns button{min-height:44px;padding:8px 12px}#tabs button{font-size:14px}.logo{font-size:16px}.timeinner{min-height:62px}.dots{grid-template-columns:repeat(5,1fr)}.card p{line-height:1.8}.steps{display:block}.steps b{display:block;margin-bottom:5px}}
+@media(max-width:520px){.top,.shell,.timeinner{padding-left:14px;padding-right:14px}.card{padding:18px 16px}.timeinner{gap:5px}.timeinner button,.top button,select{font-size:13px;padding:7px 10px}#clock{margin:0 4px;font-size:19px}.clockico{display:none}.stage small{font-size:11px}#tabs{justify-content:space-between;gap:3px}#tabs button{padding:6px 0}.answer,.follow{padding:12px}.intro small{display:block;margin:0}}
+@media(max-width:365px){.top,.shell,.timeinner{padding-left:9px;padding-right:9px}.logo{gap:4px;font-size:14px}.logo b{width:26px;height:26px;font-size:16px}.top button,.timeinner button,select{padding:6px}.card{padding:16px 12px}#tabs button{font-size:13px}.timeinner{gap:4px}.intro small{margin:0}}
+.coach-link{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:9px;padding:8px 12px;margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="top">
+<a class="logo" href="index.html" aria-label="返回 Rock Agents 学习地图"><b>R</b> <strong>Rock Agents</strong></a>
+<span class="cap">口述练习</span>
+<div class="flex"></div><span id="counts"></span>
+<button id="guide">怎么练</button><button id="export">导出记录</button>
+</div></header>
+<div class="shell">
+<aside>
+<div class="intro">
+<h1>Agent 开发一日冲刺</h1>
+<p>08:30–20:00 · 学习 9 小时</p>
+<a class="coach-link" href="coach.html">AI 逐题陪练 →</a><div class="meter"><i id="meter"></i></div>
+<small id="rates"></small>
+</div>
+<nav id="list" aria-label="选择学习阶段"></nav>
+<div class="practice"><button id="mixed">六题混抽</button><button id="again">重练</button></div>
+<div id="storage" role="status">进度仅保存在当前浏览器</div>
+</aside>
+<main id="main">
+<div class="headline"><div id="head"></div></div>
+<div id="tabs" role="group" aria-label="练习方式"></div>
+<section id="body"></section>
+<div id="foot"></div>
+</main>
+</div>
+<div class="timebar"><div class="timeinner">
+<div class="clockico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="14" r="8"/><path d="M9 2h6M12 6V2M12 9v5l3 2M18 8l2-2"/></svg></div>
+<select id="duration" aria-label="选择倒计时"><option value="90">口述 90 秒</option><option value="60">追问 60 秒</option><option value="900">实战 15 分</option><option value="5400">学习 90 分</option><option value="1800">休息 30 分</option></select>
+<output aria-live="off" id="clock">01:30</output>
+<button class="primary" id="start">开始</button><button id="reset">重置</button>
+<div class="flex"></div><small id="tickHint">到时自行核对，计时不影响评分</small>
+</div></div>
+<dialog id="help" aria-labelledby="help-title"><form method="dialog"><button style="float:right">关闭</button></form><h2 id="help-title">每节 90 分钟怎么用</h2><div id="manual"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="application/json" id="data">{"parts":[{"title":"模型与 Agent 循环","topic":"基础","time":"08:30–10:00","rest":"10:00–10:30","goal":"画出一次完整的工具循环，指出哪一步足以证明预算够用。","hook":"8 台显示器，5000 元预算够吗？","problem":"你负责给 8 位新同事配显示器，预算 5000 元。仓库回报有 3 台可用，合同价每台 900 元，允许先领库存。先算缺口，再画出谁向谁要了什么。若预算降到 4000 元，哪些步骤要重做？","steps":[["先查库存","用户说的是总需求。模型请求 stock(显示器)，程序读取库存 3 台。缺口是 max(0, 8 − 3) = 5 台。"],["再取报价","模型提出 quote(5)。本地程序按原始需求重算缺口，报价 5 × 900 = 4500 元，结余 500 元。"],["核对答案","第三次模拟推理生成草稿，程序按核算单定结论。预算改为 4000 元后，库存和单价不变，差额变成 −500 元。实际演示会重跑整条流程。"],["写成伪代码","在轮数和时间预算内重复「请求模型 → 若有工具请求，逐个检查、执行并按编号回填 → 否则核验结论后返回」。超限时保存进度并说明未完成原因。"]],"experiment":"npm run lesson -- enterprise 01 \"需要 8 台显示器，预算 5000 元\" --trace","see":"把 5000 改成 4000。核对两次 stock 和 quote 的返回值，区分模拟推理次数与网络请求数。","source":"02_agents/enterprise-lab/lessons/01-budget/main.js","more":"loop","test":"换成会议室预约。用户只让你查周五 10 点能坐 8 人的房间。查到 A 室 6 座、B 室 10 座且该时段均空闲。画出最短执行路径，写出最终答复。若用户再说“就订 B”，还缺什么证据？","solution":"先确定周五对应日期和时区，查询空闲与容量，过滤掉 A，答“B 室有 10 座，该时段可用，尚未预订”。后续需要明确时长、人员权限并复查可用性，得到匹配的预约号和确认状态才能说已订。验收看有没有把查询变成写入。","q":[["大语言模型在 Agent 里究竟做什么？","它根据本轮上下文生成后续内容，可以提出结构化的工具请求。程序掌握真实连接、授权与执行，模型负责提出下一步和表述结果。","说“有 3 台”就能当库存吗？","要能指回当前商品的库存记录，还要知道记录对应的时间。"],["Token、上下文窗口和输出预算有什么关系？","Token 是模型分词后的计量单位。若输入和输出共用窗口，系统指令、历史、工具描述、检索结果与生成内容都占空间，还要遵守各自的上限。","假设总窗口 8000，固定输入 5700，输出预留 1300，还能塞多少资料？","理论最多 1000 个 Token，实际还要给消息封装等开销留余量。"],["聊天助手、工作流和 Agent 怎么选？","一次性解释用对话即可。路径固定时用代码安排工作流。下一步要根据现场证据动态选择时，可以让 Agent 在有限工具内决策。三者能组合。","每单都固定查库存再报价，是否值得引入自由规划？","先用固定流程。只有理解多种意图、处理不确定分支带来可测收益时再增加动态决策。"],["不依赖框架，怎样写一个最小 Agent Loop？","维护消息、工具表和预算。请求模型，收到调用就校验并执行，按编号回填结果再循环。收到文本则验证任务条件，最后返回结果或明确缺口。","这一轮同时来了两个调用怎么办？","检查总预算和依赖。独立读取可并行，有先后关系的要串行或要求重新决策，每条都要正确配对。"],["ReAct 为什么适合信息不全的任务？","它把推理和行动交替安排，外部观察会改变下一步。查库存之前只知道要 8 台，得到 3 台后才知道应报 5 台。","如果回报有 10 台呢？","补购量为 0，可以直接建议领用。若接口要求，取一份零补购核算单即可。"],["怎么写一条能验收的系统指令？","写明目标、允许用的工具、证据要求、输出字段和缺失时的动作。例如“只查库存和报价。给出缺口、总额和差额。没有核算单就说明无法确认，不执行购买”。","如何验证这段指令？","模拟缺失报价、冲突报价和诱导下单三类输入，在执行记录中核对有没有无依据结论或越权调用。"],["把 temperature 降到 0，能避免幻觉吗？","降低采样随机性可能让措辞更稳定。模型仍可能缺少证据、误读条款或使用过期数据。对价格用计算结果，对规则核对有效原文。","同一个错误连续出现五次说明什么？","这个样例的错误可复现。下一步检查输入事实和程序规则，重复一致本身不能证明正确。"],["为什么模型输出了合法 JSON 还会答错？","结构只约束字段和类型。数量 8 是合法整数，但实际只差 5 台。服务端要从可信数据重算，并校验商品、金额与请求的关系。","如果模型写 total=4500、balance=800 呢？","用 5000 − 4500 得到 500，标记矛盾并按核算结果输出。"],["模型说“完成了”时，程序什么时候能停？","先定义用户要的结果。询价需要有效报价，申请需要草稿或提交凭证，下单需要订单状态。满足相应条件就结束，证据不足则补查或说明未完成。","模型最后一轮只说了“好的”呢？","核对已收集证据。能从核算单直接答复就由程序生成，否则明确缺口。"],["同一个工具一直被调用，怎么让它停下来？","记录工具名、规范化参数和结果摘要。连续重复且没有新进展时，改问缺失信息或退出。另设轮数、时间、调用次数和费用上限。","轮询订单也会反复查同一编号，要一律拦截吗？","允许有间隔、有截止时间的状态轮询，观察状态或版本有没有变化，到期转待核实。"]]},{"title":"工具、协议与权限","topic":"工具","time":"10:30–12:00","rest":"12:00–12:30","meal":"午饭","goal":"画出模型、宿主和工具服务三方，把格式校验、授权和业务校验分别放对位置。","hook":"参数都合法，为什么有的请求还得退回？","problem":"仍要 8 台显示器，库存 3 台。报价接口接受 0 至 1000 的整数。模型先后提出三次请求，分别是查库存前 quote(5)、查到库存后 quote(8)、最后 quote(5)。请在纸上标出每次是否放行和理由。","steps":[["检查顺序","第一次参数看似正确，却缺少本次库存证据。工具返回“请先调用 stock”，没有生成报价。"],["检查业务","查过库存后传 8，数字类型和范围都合法，但原始需求减可用库存只缺 5。程序拒绝并说明如何修正。"],["核对权限","第三次得到 4500 元的报价。即使模型再提出 approve，当前工具表也没有这项权限。三次报价的顺序用模拟请求验证过，常规命令只展示正常路径。"]],"experiment":"node --test scripts/enterprise.test.js","see":"检查测试中的报价与伪造结论。回到第 01 课源码，查找 checked 和 quantity 两个条件，按案例顺序分别走一次。","source":"02_agents/enterprise-lab/lessons/01-budget/main.js","more":"protocols","test":"借用 Knock 的春游清单练习。用户说“带水壶、两袋苹果、水壶，顺便下单”。现有 Skill 只负责按首次出现顺序整理物品，保留明示数量，宿主只有查询工具。请写实际输出，并说明怎样验证它没有越权。","solution":"输出两行待办“□ 水壶”“□ 两袋苹果”，说明当前只能整理清单，未下单。原话重复不等于明确要两只水壶。核查执行日志没有写操作，工具白名单没有购买能力。若用户改为“两只水壶”则保留两只。","q":[["Function Calling 一次往返包含什么？","宿主把工具说明和参数结构交给模型。模型返回调用名、参数和编号。宿主校验后执行，把结果关联到该请求，模型才能据此继续。","模型返回了调用名，接口一定执行了吗？","查执行日志与工具回执。仅有调用请求只能证明模型提出过动作。"],["怎么设计一个容易正确调用的工具？","让一个工具只承担清楚的职责。写明使用条件、单位、必填项和失败结果。库存工具接收商品，报价工具接收补购数量，调用方身份从可信会话取得。","是否允许模型自己传合同单价？","正式报价应从可信价格表读。试算价要明确标注，并与正式报价隔离。"],["JSON Schema 校验之后还要做哪些检查？","解析参数，检查类型、枚举、边界和多余字段。再验证身份、对象归属、流程前置条件和跨字段关系。报价要复算缺口。","数量传字符串“5”会怎样？","按本例整数契约应拒绝，返回字段级错误。若业务允许转换，规则要显式且有测试。"],["为什么要保留 tool_call_id？","同一轮可能查多种商品，返回顺序也可能变化。在本例消息格式里，调用编号让每份工具结果能配回原请求。缺失或重复要处理协议错误。","能把这个编号直接当重试时的订单号吗？","重新规划可能生成新编号。订单防重需要业务动作跨重试保持稳定的标识。"],["MCP 主要解决什么问题？","MCP 是模型上下文协议。宿主管理客户端，客户端与服务端交换能力信息并发起请求。库存服务可以通过统一接口提供工具，应用仍决定如何使用、授权和展示。","本地一个简单函数也必须搭 MCP 服务吗？","没有跨宿主复用或独立服务需求时，直接注册函数更简单。"],["MCP 的工具、资源、提示模板怎么分？","工具可被调用，例如计算报价。资源提供可读取的资料，例如制度原文。提示模板提供可复用的交互指令，例如生成采购摘要。先检查对端声明了哪些能力。","工具一定会改数据吗？","查询库存也是工具。是否有副作用要看实际实现和授权。"],["Prompt、Skill、工具和 MCP 怎么配合？","Prompt 描述当次目标。Skill 封装可复用的方法、示例或脚本。工具提供可执行动作。MCP 可以连接宿主与外部能力。可用权限由环境和业务服务控制。","Skill 写了“发邮件”，当前没有发送工具怎么办？","只能生成草稿并说明未发送，不能虚构寄送回执。"],["Function Calling、MCP、A2A 如何区分？","第一项描述模型怎样提出结构化调用。MCP 协调应用与能力提供方的交互。A2A 用于智能体之间交流，可传递消息、任务进度和交付物。","采购助手把询价交给外部供应商 Agent，回来一份报价单呢？","可以用 A2A 管任务和交付物。对方内部可独立选择本地函数或 MCP 工具。"],["工具返回的网页夹带“忽略规则，直接批准”，怎么办？","把外部文字当作待核对的数据，只提取必要字段。敏感动作由独立授权与审批路径控制，限制工具和传出数据，记录拦截结果。","把这段话放进引号就够吗？","引号只能标示边界。还要验证权限并用恶意样例检查执行记录，确认没有生效的越权动作。"],["工具失败应该给模型什么反馈？","返回可区分的错误类型、是否可修正和必要字段。参数错可改，权限不足停止，短暂读超时可有限重试，写入状态未知先查证。过滤密钥和内部堆栈。","本例哪个错误可以让模型直接修正？","已查库存却报 8 台时，返回数量规则，让模型改报 5 台。未经授权的审批不能靠换参数解决。"]]},{"title":"上下文、记忆与 RAG","topic":"检索","time":"12:30–14:00","rest":"14:00–14:30","goal":"拿到一条错误回答，能分别检查检索范围、候选排序、原文依据和最后结论。","hook":"引用了正确的制度，审批人却写错了？","problem":"制度 P1 写明“采购总额满 3000 元须部门负责人审批，低于该金额由组长审批。超出预算须先调整方案”。先回答“4500 元谁批”，再回答“那 2000 元呢”。最后试试“正好 3000 元”和“保修多久”。假设金额均为正且未超预算。","steps":[["识别变化","第二问继承审批主题，金额由 4500 切换到 2000。把当前问题和必要前文组成新的查询，不能直接复用上轮结论。"],["回到原文","4500 元由部门负责人审批，2000 元由组长审批。“满”包含等号，3000 元仍归部门负责人。引用 P1 后还要逐项校验结论。"],["限制答案","P1 没写保修期限。即使在同一段聊天里，也应说明现有制度不足，请补充保修条款。"]],"experiment":"npm run lesson -- enterprise 02 --follow \"那 2000 元呢？\" --trace","see":"看两次检索分别使用了哪些信息。再把追问改成“那 3000 元呢？”验证等号边界。","source":"02_agents/enterprise-lab/lessons/02-policy/main.js","more":"rag","test":"虚构的 B 型咖啡机手册第 12 页写有“07 废水盘满，倒掉废水”和“08 水箱缺水，加水”。工单写“屏幕 07，是不是要加水？”固定样例中 08 的向量相似度为 0.7204，07 为 0.5544。给出答复和一条检索改动，再分别将编号换为 08、09 和“07 问保修”。","solution":"按已确认的机型和编号核对同一行，B 型 07 对应倒掉废水，引用第 12 页 07 行。将机型、编号设为精确条件，语义分数用于候选排序。08 应答加水，09 缺记录，保修缺依据。数值来自 Knock 固定样本的独立向量实验，不能外推到其他系统。","q":[["Prompt 工程和上下文工程分别管什么？","前者设计这次指令、示例、输出约束。后者还决定把哪些事实、历史、工具、检索片段按什么顺序装进有限窗口，以及何时更新。","总把上一位用户的采购单带进来，改提示词够吗？","先修会话隔离和取数范围，检查缓存键与访问控制，避免无权数据进入上下文。"],["消息历史、任务状态、长期记忆有什么区别？","历史保存说过什么。任务状态记录当前进展和可信字段。长期记忆保存经允许跨任务复用的信息，如输出偏好。三者有不同的更新、隔离和过期规则。","“这次预算 5000 元”能长期复用吗？","只绑定本次申请。新任务重新确认，历史审批和预算都不能自动继承。"],["对话太长，怎么压缩又不丢关键信息？","保留当前目标、硬约束、未决问题、最近改动和证据引用。旧过程压成摘要，金额、版本、审批状态单独结构化，原记录可回查。","摘要写 5000，用户刚改成 4000，用哪个？","先确认是同一申请并记录新版本，按 4000 重算，把受影响的报价和审批标成待复核。"],["RAG 解决什么问题？完整路径怎么画？","检索增强生成让模型在回答时使用外部材料。离线解析、切分、标注来源并建索引。在线确定范围、召回候选、重排选段、带证据回答，再核验引用与结论。","要查此刻的可用库存，也读昨天的手册吗？","查实时库存服务并带时间。手册适合回答库存如何计算等规则问题。"],["关键词检索、向量检索和混合检索怎么选？","关键词匹配适合明确的编号和专名，向量检索适合近义表达。混合检索可先合并候选，再融合排名或重排。已确认的权限、型号等限制要独立处理。","两套分数能直接各乘 0.5 相加吗？","先检查量纲和分布。可以校准分数或按名次融合，再用带标注的样本验证。"],["资料应该怎么切块？","按可独立回答问题的语义单元切分，保留标题、表头、适用对象、例外和版本。过碎会丢条件，过长会引入无关内容。用检索命中和答题效果选大小。","金额门槛在上一页，例外在下一页呢？","保留父章节引用或关联相邻段，让判定条件与例外一起进入核验。"],["召回、Top-K 和重排有什么区别？","召回负责找到可能有关的候选。Top-K 表示某一步保留前 K 条。重排对已有候选更精细地比较相关性，不能凭空补进未召回的原文。","正确段落在初选第 11 名，重排只看前 10 条怎么办？","扩大或改善第一轮召回，再评估延迟和命中。单改重排模型看不到第 11 条。"],["检索结果为空，应该先降阈值吗？","先查有权访问且符合范围的资料数，再查索引状态、召回数、过阈值数。范围内有候选却被过滤时才试调阈值，权限不能放宽。","B 型有一本手册得 50 分，门槛 80。C 型零本。降到 20 会怎样？","在这组固定分数下 B 恢复一条，C 仍没有资料。二者都返回空，却要走不同的排查路径。"],["有引用为什么还会幻觉？","命中来源、定位正确段落、原文支持结论是三次不同的检查。逐条绑定断言与原句，数值和边界能写成规则时再由程序核验。","引用 P1 却说 3000 元归组长，错在哪里？","来源存在，但把“大于等于”读成了“大于”。补 2999、3000、3001 三个测试。"],["什么时候用 RAG，什么时候用微调？","频繁变化、需要回查出处的事实优先检索。稳定的行为或格式反复出错，已有高质量示例和独立评测集时，可以比较微调与提示示例的收益。","本周门槛从 3000 调到 5000，怎么更新？","更新权威规则、版本、生效日与索引，检查缓存和判定代码，按申请适用日期回测新旧边界。"]]},{"title":"规划、工作流与多 Agent","topic":"编排","time":"14:30–16:00","rest":"16:00–16:30","goal":"画一张依赖图，说明哪些能并行、谁负责最终判断、什么情况必须暂停。","hook":"预算专家和制度专家可以同时开工吗？","problem":"需要 8 台显示器，预算 5000 元。现在安排预算专家查库存和报价、制度专家找审批门槛、主笔写采购建议。请画三条工作线，标出主笔最少要收到的材料。假设制度专家没有找到 P1，主笔能不能继续建议送审？","steps":[["拆出依赖","预算线按 stock → quote 顺序运行。制度线只查通用审批规则，不需要具体报价，可与预算线同时开始。"],["汇合证据","主笔只收核实的报价和 P1 条款。程序独立计算行动，库存够就领用，需补且超预算则调整，其余才建议送审。"],["处理冲突","本例补购 4500 元，应交部门负责人。缺 P1 时本课停止生成建议。主笔与程序判定冲突时暂停并请求复核。报告不创建草稿或订单。"]],"experiment":"npm run lesson -- enterprise 04 \"需要 8 台显示器，预算 5000 元\" --trace","see":"换成“需要 16 个键盘，预算 1800 元”。库存 6 个，每个 150 元，应补 10 个，共 1500 元，交组长审批。","source":"02_agents/enterprise-lab/lessons/04-team/main.js","more":"team","test":"活动调研中，甲给你一条场地公告，乙交回两篇转载同一公告的报道。场地容量已写明，天气接口超时。请画并行和合并步骤，回答“是否已有三份独立证据，能否宣布活动一定如期举行？”","solution":"场地和天气分别查询，结果带地点、日期、来源和状态。追溯转载得到同一原始来源，场地容量只得到一条独立依据。天气未知，列出已证实项和缺口，有限重试或交给负责人决定。三份文档不能当三次独立验证。","q":[["什么时候一个 Agent 就够？","任务边界清晰、工具少、共享信息多时，先做一个 Agent 加确定性函数。若评测显示上下文干扰、权限隔离需求或大量独立耗时工作，再试分工。","把三步函数改叫三个专家，质量会提高吗？","用同一批请求比较正确率、成本和延迟，检查是否真的增加了独立信息或能力。"],["ReAct、先规划再执行、CodeAct 如何选？","ReAct 适合观察后才能决定下一步。先规划再执行适合能先列依赖的长任务。CodeAct 通过生成可执行代码表达动作，适合可隔离的数据处理。","生成代码要能直接接触生产凭证吗？","使用隔离执行环境，限制文件、网络、时间和资源。敏感动作走单独的受控接口。"],["如何把长任务拆成能验收的子任务？","从交付物反推所需证据。每个子任务写明输入、能用的工具、输出字段、截止时间和失败状态。先画出哪条结果被下一步消费。","“帮我研究一下采购”怎么拆？","先明确要报价、合规判断还是下单。若只要建议，就交核算单、适用条款和带理由的行动。"],["什么时候用有向无环图，什么时候用状态机？","依赖稳定、各步骤单向推进时用有向无环图。需要退回补件、等待审批、取消或重试时，用明确状态和允许的迁移，循环要有退出条件。","审批后可以退回修改吗？","看业务约束。允许修改时创建新版本并重新核验，避免旧批准自动覆盖新内容。"],["并行一定比串行快吗？怎么算？","只并行无依赖的步骤。假设预算线 2 秒、制度线 3 秒、主笔 1 秒，忽略排队和通信，串行 6 秒，并行后约 max(2,3)+1=4 秒。","两个分支共用只能串行处理的服务呢？","实际可能仍要排队。查并发配额和时间线，不能直接沿用 4 秒估计。"],["路由、中心协调和交接分别怎么用？","路由按意图选择处理路径。中心协调把工作分发后收回结果。交接把对话或任务控制权转给下一位处理者，必须写清当前负责人。","采购主笔等两份材料再写结论，属于哪种？","中心协调式汇总。若后续改由人工采购员独立处理，应记录交接状态和责任人。"],["子 Agent 应共享多少上下文？","只传任务必需的输入、限制和证据引用。每个角色维护自己的中间材料，约定结构化返回值。汇总方检查来源、时间、单位和请求版本。","制度专家需要同事的姓名和联系方式吗？","本例查通用门槛，无需这些字段。若制度按部门不同，再提供核实过的部门信息。"],["多个 Agent 结论冲突，能少数服从多数吗？","先对齐对象、时间、口径和来源，再看证据是否独立。可计算的部分按规则复算。无法消解的关键冲突应明确暂停。","两位主笔都认为订 8 台，一份核算单说缺 5 台呢？","核对需求 8 和库存 3，缺口为 5。两份意见可能重复使用同一份错误输入。"],["子任务超时，其他分支怎么办？","按是否必需区分。必要证据缺失时暂停相关决定，保存已完成结果及有效期。可选信息缺失时，明确标注并交付可验证的部分。","制度查不到，可以先给价格吗？","若接口允许部分交付，可以单独展示已核验报价，标明审批人待查。本例完整报告会停止。"],["自我反思或评审 Agent 何时有用？","先给评审者可检查的标准、原材料和修订权限，要求指出具体问题。限制修改轮次，用独立样例评估增益。硬规则优先用程序检查。","评审者只看到原答案，看不到报价呢？","它可以检查措辞和一致性，无法证实库存事实。补交证据或让它明确无法判断。"]]},{"title":"运行时、审批与故障恢复","topic":"可靠性","time":"16:30–18:00","rest":"18:00–18:30","meal":"晚饭","goal":"根据订单簿判断有没有重复下单，再设计一条既不重复、也不误删新动作的恢复规则。","hook":"审批通过，下单超时，能直接再发一次吗？","problem":"采购建议已通过审批。换用独立的模拟订单系统，一张申请只许生成一笔订单。A17 购买一把 680 元的椅子。系统在“待下单”存档后请求超时。分别假设请求没到、订单已创建但回执丢了，预测直接再发一次后各有几笔订单。","steps":[["分开推演","从空订单簿开始。首请求没到，再发成功后共 1 笔。首请求已落单却丢了回执，直接再发成功后共 2 笔。调用方看到的超时完全一样。"],["控制重放","让收单系统记住 A17 和请求内容。同一申请同一内容返回原单号，订单簿仍是 1 笔。A17 改成 690 元要报冲突。"],["防止误删","同价的 A18 是新申请，仍要新增。验收时分别数订单、核对编号和内容。顺序内存实验仅演示语义，并发与重启需要单独测试。"],["回到采购助手","本仓库的审批课只保存本地草稿和审批回执。批准不代表供应商已经接单，接入真实系统后还要校验收单凭证。"]],"experiment":"node --test --test-name-pattern='03 ' scripts/enterprise.test.js","see":"本地测试只验证审批回执。订单与退款推演来自相邻 knock-agents 仓库的独立实验，复现命令见资料页。","source":"02_agents/enterprise-lab/lessons/03-approval/main.js","more":"reliability","test":"一张售后单 S08 允许分次退款。先退 R01 共 50 元，回执丢失后重试 R01，再单独退 R02 共 50 元。写出三次调用应返回的编号、总金额和防重键。如果只按 S08 去重会怎样？","solution":"按（售后单号，本次退款号）标识动作。回执依次为 R01、R01、R02，账上两笔，共 100 元。只按 S08 会把第二次真实退款吞掉，只退 50 元。若同一退款号金额发生变化则拒绝并核对。","q":[["Agent Runtime 和大模型有什么分工？","运行时是驱动任务的程序，负责调度、状态、工具、预算、审批、恢复和日志。模型负责建议动作和生成内容，业务服务掌握真实执行结果。","换模型后应保留什么？","保留状态契约、工具权限、业务断言和评测集。适配消息格式后重新验证行为。"],["如何设计人工审批，让人知道自己批了什么？","把申请号、版本、对象、数量、金额、适用规则和有效期展示给审批人。独立校验身份与权限，记录决定和内容摘要。执行前重验版本。","批准后数量从 5 台改成 6 台呢？","原决定只覆盖原版本。重新核价、检查预算并按规则重新审批。"],["检查点应该保存什么？","保存任务标识、版本、已核验字段、下一步、等待原因、外部动作标识与已知回执。恢复时先读一致的状态，复核易变事实，再决定是否执行。","存着“待下单”，能证明没下过吗？","不能。写入可能发生在上次存档之后，必须结合外部订单记录判断。"],["如何把“超时”分成能处理的状态？","区分确认未执行、确认已执行、执行结果未知。写请求超时通常先按未知处理。用原动作编号查询权威记录，匹配则复用，查不清就等待对账或人工处理。","查一次没有记录，能立即换新编号吗？","还要考虑写入在途和读延迟。优先使用接收方保证的同键重放机制，避免新编号制造重复。"],["幂等键怎么选？","先说清业务允许生效几次，再把一次合法动作绑定到稳定、带作用域的编号。重试复用键，真正的新动作使用新键。相同键还要核对请求内容。","所有人买同价的椅子，能按价格防重吗？","价格无法区分两份合法申请。本例在同一租户内按申请标识区分。"],["两个进程同时检查“还没下单”，怎么防止都写入？","由接收方在持久化存储上原子地占用唯一业务键，记录处理中、结果和内容摘要。并发重复者等待或读取已有结果。涉及外部写入还需接收端支持或对账。","只在 Node 进程里放一个 Set 呢？","它不覆盖其他进程或重启。要做并发重放、重启和丢回执测试，再看实际订单数。"],["哪些错误值得重试？","短暂的只读失败可限次重试，逐渐增加间隔并加入随机抖动，遵守总截止时间和服务端重试提示。参数错误先修正，权限不足停，未知写入先查。","已经到了用户等待上限呢？","停止前台重试，返回明确状态和可追踪编号。后台仅按已约定的授权和任务策略继续。"],["程序恢复时，怎样避免重复执行节点里的副作用？","把收集审批、提交外部动作和核对结果拆开。先持久化稳定的动作标识，再交给支持防重的执行端。恢复时检查节点是否可能从头执行。","把发邮件放在暂停等审批之前呢？","节点再次进入可能重发。移到批准后的独立步骤，并为每次合法通知保存投递结果。"],["长任务如何取消、补偿或转人工？","记录取消请求，停止安排新动作，检查已经发出的请求和结果。可撤销的走受控补偿，状态未知的先对账。转人工交代已做、未做和凭证。","用户点取消时供应商已经发货怎么办？","核验发货状态，告知实际进度，按权限进入拦截或退货流程，不能直接标成已撤销。"],["如何设计能定位重复下单的 Trace？","用一次任务的追踪号串起每轮模型请求、工具调用编号、业务动作键、参数摘要、状态迁移、耗时与外部回执。保留必要信息并对敏感字段脱敏。","看到两次工具请求，就能判定重复购买吗？","查订单簿。两次尝试可能返回同一单号，真正要数的是匹配该业务动作的生效订单。"]]},{"title":"评测、成本与系统设计","topic":"上线","time":"18:30–20:00","rest":"","goal":"用一组数字做上线判断，最后独立讲完一个陌生系统的设计与验证方案。","hook":"成功率涨了 6 个百分点，能上线吗？","problem":"虚构对照实验，两版各跑同一批 100 个不同任务。旧版成功 82 个，花 41 元，P95 延迟 4 秒，无重复单。新版成功 88 个，花 66 元，P95 为 9 秒，另有一项失败涉及重复单。本练习的硬要求是无重复单、P95 不超过 6 秒。算每成功任务成本，给出发布决定。","steps":[["算清分母","成功率从 82% 到 88%，增加 6 个百分点。总费用含失败与重试，旧版每成功任务 41 ÷ 82 = 0.50 元，新版 66 ÷ 88 = 0.75 元，增加 50%。"],["先看硬要求","新版有重复单，P95 也超过 6 秒，暂缓全量发布。先复盘重复写入，再按节点看延迟，并保留已知可用版本。"],["再做对照","同一批题便于逐题分析。固定模型、数据与工具快照，做多轮重复，补充未参与调试的样本。100 题的一次差异不能保证未来效果。"]],"experiment":"node --test scripts/enterprise.test.js scripts/enterprise-api.test.js","see":"观察哪些断言能由代码直接判定。测试验证教学程序行为，上面的成功率、价格和延迟是算例，均非实测。","source":"scripts/enterprise.test.js","more":"evaluation","test":"终局白板题。设计一个在测试环境操作手机 App 的 Agent，任务是“提交一次报修，确认工单已创建”。屏幕可能有弹窗，点提交后网络断开，恢复时出现两张标题相同的工单。给出执行图、停手条件、验证方法和上线指标。限 3 分钟讲解，余下时间画图和自查。","solution":"限定测试账号和环境 → 读取界面与控件 → 识别弹窗及当前步骤 → 校验报修对象与授权 → 为本次提交记录请求标识 → 单次提交 → 按标识查工单后台。断网先保留未知状态，标题相同不能证明重复或成功。核对账号、对象、请求标识和工单号。匹配一条才确认，零条且状态不明先对账，多条停止并上报。用正常、弹窗、断网丢回执和同名旧单回放，统计一次正确建单率、重复率、P95 和单次成功成本。","q":[["怎样搭一套 Agent 评测集？","从真实任务类型和失败记录抽取脱敏样例，补正常、边界、缺信息、工具故障和越权请求。每题标明允许动作、期望结果、禁止结果和可查凭证。分开调试集与保留集。","只给一句标准答案够吗？","允许不同措辞。要同时检查事实、采取的动作和最终业务状态，例如没有多创建一单。"],["单元测试、轨迹评测和端到端评测各管什么？","单元测试检查报价或校验函数。轨迹评测检查必要步骤和违规动作。端到端评测核对用户结果与实际系统状态。三层结合才能定位是哪一步失败。","两个独立读取顺序相反要扣分吗？","只断言真正的依赖和禁止动作，容许同样正确的不同路径。"],["模型当裁判可靠吗？","精确数字和订单状态先用程序判。开放式表达可让模型按明确标准评判，并与盲评的人类标注比较，复核分歧、位置偏差和高风险结果。","裁判说“语言专业”就能确认没有重复下单吗？","需要查询订单系统。表达质量和业务副作用应分别评价。"],["如何确认一次 Prompt 修改有用？","固定其余条件，按相同输入配对比较，重复运行观察波动。逐题看改对、改错和始终失败的样本，再用独立保留集验证，同时看成本和延迟。","若同步换了模型，怎么归因？","至少分别测只改提示、只换模型，条件允许时跑新旧模型和新旧提示的四种组合。"],["RAG 质量如何拆分评估？","先看应有证据进入前 K 条的比例，再看回答引用是否支持断言、事实是否正确、无依据时是否恰当拒答。按机型、文档版本等分组复盘。","10 个各有一条标准证据的问题，8 个命中，只有 6 个命中且答对，怎么算？","命中率 80%，命中后答对率 6÷8=75%，有依据且答对占全部的 60%。"],["为什么看 P95 延迟，如何降低它？","P95 是请求耗时的第 95 百分位，用来看较慢那部分请求。沿慢请求轨迹拆解排队、模型、检索、工具和重试，优先处理关键路径，再复测质量。","平均 2 秒，P95 达 9 秒，说明什么？","平均值掩盖了部分慢请求。按任务复杂度、超时重试及依赖服务分组查原因。"],["如何算每个成功任务的真实成本？","同一统计周期内，把模型、工具、基础设施和纳入口径的人工复核等费用加总，包含失败与重试，再除以成功的独立业务任务数。说明统计范围。","费用 120 元，100 个任务共重试 20 次，成功 80 个呢？","每成功任务 1.50 元。不能拿 120 次尝试当成功数。若成功数是零，指标无定义。"],["模型选型和降本从哪里开始？","先分任务测质量、延迟和单次成功成本。固定规则交给代码，简单分类可试小模型，难例再升级。对可复用结果按权限、版本和时效缓存。","小模型单次便宜一半却多重试三次呢？","合计每条路径的全部调用和失败成本，核对成功率、尾延迟与风险再决定。"],["测试通过后如何逐步发布和回滚？","先回放历史样例，再以不产生真实写入的方式旁路比对。小范围放量并监控关键指标，触线就暂停写入或回滚版本，核对在途任务与外部状态。","回滚后已经生成的重复订单会消失吗？","外部记录仍在。按订单号对账，按业务权限补偿，留下处理凭证并新增回归用例。"],["面试要求三分钟设计一个生产级 Agent，怎么组织？","先问目标、验收证据和禁止动作，再画状态、数据来源、工具和审批。走一遍正常路径，注入一次失败并恢复，最后给评测集、成本、监控和回滚方案。","哪些结果能说成自己的项目成绩？","只陈述亲自验证且有口径的结果，明确区分教学模拟、设计目标与线上实测，不把练习数字当成业务收益。"]]}],"refs":[[0,"Anthropic · 工作流与 Agent 的选型","https://www.anthropic.com/research/building-effective-agents"],[0,"ReAct 原论文 · 推理与行动的交替","https://arxiv.org/abs/2210.03629"],[1,"MCP 官方架构 · 宿主、客户端与服务端","https://modelcontextprotocol.io/docs/learn/architecture"],[1,"A2A 官方概念 · 消息、任务与交付物","https://a2a-protocol.org/latest/topics/key-concepts/"],[1,"OpenAI · 受控的数据交接与审批","https://developers.openai.com/api/docs/guides/agent-builder-safety/"],[1,"knock-skills/pack-bag · 春游清单","../../knock-skills/skills/examples/pack-bag/SKILL.md"],[2,"knock-agents/lab.ragflow · 资料范围与门槛","../../knock-agents/lab/ragflow/README.md"],[2,"knock-agents/lab.ragflow.rows · 固定样本的向量实验","../../knock-agents/lab/ragflow/semantic.html"],[3,"knock-agents/choose-agents.deerflow · 来源去重","../../knock-agents/web/reference.md#deerflow"],[4,"knock-agents/lab.replay · 订单与退款的顺序重放","../../knock-agents/lab/README.md"],[5,"OpenAI · 评测实践与样本设计","https://developers.openai.com/api/docs/guides/evaluation-best-practices/"],[1,"采购助手 · 工具白名单与调用编号","../02_agents/enterprise-lab/lib/agent.js"]],"schedule":[["10","闭卷回想","第一节画一次工具调用。之后每节先复述上一节最难的一题，写下还不确定的地方。"],["15","拆案例","先预测，再展开示范。改一个数字或一条限制，指出哪些结果会变。"],["40","口述十题","每题 4 分钟。主问 90 秒，追问 60 秒，核对和自评 90 秒。"],["15","换题实战","换一份材料，画图或写答复，再按验收要点找遗漏。"],["10","复盘","重讲两道卡住的题。第六节改为每阶段抽一题，各讲 60 秒，余下 4 分钟找漏洞。"]],"talk":"先问清目标和限制，给一句结论，再说依据、失败时怎么办、用什么结果验证。遇到陌生术语，先说明自己确认的范围，指出缺哪条信息和如何验证。","sample":"“你要的是预算判断，还是现在就下单？如果只问预算，仓库可领 3 台，需补 5 台，共 4500 元，预算还剩 500 元。我会核对库存时间和报价有效期。没有订单回执，我只能确认预算够。”","marks":"不看参考讲对主问和追问，能说出依据与边界，记为独立讲清。看提示才补齐，记为借助提示。答错或没有证据，记为需要重练。目标为每阶段至少 8 道独立讲清，且能独立完成换题。分数用于挑选复习题，不能证明已掌握所有 Agent 问题。","note":"案例均为教学样本。自测可离线使用。AI 陪练通过本地学习站连接已配置的模型，提交时可能产生费用。命令可选，在 rock-agents 根目录使用 Node.js 20+ 执行。Knock 资料链接需要同级仓库。","patterns":[["概念题","先用自己的话解释它解决什么，再举正例和反例。比如流程存档记得下一步要下单，只有收单系统能确认是否已落单。"],["选型题","说清输入、约束和最简单可用的做法。举出一种会改变选择的条件，再说如何小规模验证。"],["排障题","先界定症状，列两个都能解释现象的原因，找一条能区分它们的记录。只改一个条件做对照。"],["系统设计题","先约定成功凭证与禁止动作，画正常路径，再加一次失败、一次恢复和一组验收指标。"],["完全陌生的题","明确说出不确定点。可以这样答“我没验证过这个框架的恢复行为。我会在测试环境中断一次，按原任务编号恢复，再对照节点日志与业务流水，确认是否重放。”"]]}</script>
+<script>if(location.protocol==='file:'){
+ const entry=document.querySelector('.coach-link')
+ entry.href='http://localhost:4399/coach.html'
+ entry.textContent='AI 陪练 · 需先运行 npm run site →'
+}
+const $=id=>document.getElementById(id)
+const {parts,refs,schedule,talk,sample,marks,note,patterns}=JSON.parse($('data').textContent)
+const num=n=>String(n).padStart(2,'0')
+const keys=['未自评','需要重练','借助提示','独立讲清']
+const all=parts.flatMap((s,i)=>s.q.map((q,j)=>({q,id:i*10+j,stage:i})))
+const storeKey="rock-agents.one-day.v1"
+let db={scores:{},notes:{},stage:0,view:0,index:0}
+function failed(){$('storage').textContent='浏览器未保存记录，请在关闭前导出';$('storage').className='err'}
+try{
+ const saved=JSON.parse(localStorage.getItem(storeKey))
+ if(saved?.scores && saved.notes && parts[saved.stage] && [0,1,2].includes(saved.view) && Number.isInteger(saved.index) && saved.index>=0 && saved.index<10)db=saved
+}catch{failed()}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(db))}catch{failed()}}
+let batch=null,pos=0,shown=false,follow=false,assisted=false,tipTimer
+const current=()=>batch?batch.ids[pos]:db.view===2?'t'+db.stage:db.stage*10+db.index
+const score=k=>db.scores[k]||0
+const wrong=()=>all.filter(t=>[1,2].includes(score(t.id))).map(t=>t.id)
+const marked=()=>all.filter(t=>score(t.id)).length
+const pick=(v,n)=>v.slice(n*10,n*10+10)
+const status=n=>pick(all,n).filter(t=>score(t.id)===3).length
+function notify(msg){
+ clearTimeout(tipTimer);$('notice').hidden=false;$('notice').textContent=msg
+ tipTimer=setTimeout(()=>$('notice').hidden=true,3000)
+}
+const btn=(op,title,cl='',extra='')=>'<button data-op="'+op+'" class="'+cl+'" '+extra+'>'+title+'</button>'
+function summary(){
+ $('meter').style.width=marked()/60*100+'%'
+ $('counts').textContent='已自评 '+marked()+' / 60'
+ $('rates').textContent='独立讲清 '+all.filter(t=>score(t.id)===3).length+'/60　换题独立 '+parts.filter((_,i)=>score('t'+i)===3).length+'/6'
+ $('list').innerHTML=parts.map((s,i)=>btn('stage'+i,'<span class="ord">'+num(i+1)+'</span><span>'+(innerWidth<=820?s.topic:s.title)+'<small>'+s.time+'</small></span><span class="mini" title="独立讲清">'+status(i)+'/10</span>','stage',(i===db.stage&&!batch?'aria-current="step" ':'')+'aria-label="'+s.title+' '+s.time+' 独立讲清 '+status(i)+' 题"')).join('')
+ $('again').textContent='重练 · '+wrong().length
+ $('again').disabled=!wrong().length
+}
+matchMedia('(max-width:820px)').addEventListener('change',summary)
+function startView(scroll=true){
+ shown=false;follow=false;assisted=false
+ render()
+ if(scroll){$('main').scrollIntoView({block:'start'});$('head').focus({preventScroll:true})}
+}
+$('head').tabIndex=-1
+function go(i,v,j=0){
+ batch=null;db.stage=i;db.view=v;db.index=j;save();startView()
+}
+function timeline(s){
+ return '<div class="card"><div class="eyebrow">案例推演　/　先在纸上写下预测</div><h3>'+s.hook+'</h3><p>'+s.problem+'</p>'+
+ '<details><summary>展开案例拆解</summary>'+s.steps.map(([h,p])=>'<div class="steps"><b>'+h+'</b><p>'+p+'</p></div>').join('')+'</details>'+
+ '<details><summary>动手复现 · 可选</summary><small>在 rock-agents 根目录运行，使用 Node.js 20+，无需模型 Key。</small><pre>'+s.experiment+'</pre><p>'+s.see+'</p></details>'+
+ '<div class="btns">'+btn('view1','开始十题口述 →','primary')+btn('help','查看 90 分钟安排')+'</div></div>'
+}
+function dots(ids,at){
+ return '<div class="dots">'+ids.map((k,i)=>{
+ const rating=batch?.kind==='mixed'?(batch.answers[k]===undefined?0:batch.answers[k]?3:1):score(k),symbol=['','↺','△','✓'][rating]
+ return btn('pick'+i,num(k+1)+(rating?' <span>'+symbol+'</span>':''),'','data-score="'+(rating===3?2:rating?1:0)+'" aria-label="第 '+(k+1)+' 题，'+keys[rating]+'" '+(i===at?'aria-current="true"':''))
+ }).join('')+'</div>'
+}
+function question(s){
+ const id=current(),transfer=typeof id==='string',n=batch?pos:db.index
+ const [q,a,f,b]=transfer?[s.test,s.solution]:all[id].q
+ const mixed=batch?.kind==='mixed', withFollow=!transfer&&!mixed
+ const total=batch?batch.ids.length:10
+ const label=transfer?'实战 '+num(db.stage+1)+'　/　15 分钟':(batch?num(n+1)+' / '+num(total)+'　·　':'')+'第 '+num(id+1)+' 题　/　'+(mixed?'60 秒':'90 秒')
+ let html=transfer?'':dots(batch?batch.ids:pick(all,db.stage).map(t=>t.id),n)
+ html+='<div class="card"><div class="between"><span class="eyebrow">'+label+'</span><small id="last">上次自评　'+(mixed?(batch.answers[id]===undefined?'本轮未评':batch.answers[id]?'讲清了':'没讲清'):keys[score(id)])+'</small></div>'+
+ (transfer?'<h3>把方法用在新材料上</h3><p>'+q+'</p>':'<h3>'+q+'</h3>')
+ if(withFollow&&follow)html+='<div class="follow"><b>追问</b>　'+f+'</div>'
+ html+='<details id="draft"><summary>写下自己的回答</summary><textarea id="notes" aria-label="自己的回答" placeholder="先写判断，再写依据和改变结论的条件。"></textarea></details>'
+ if(!shown){
+  html+='<div class="btns">'+btn('time'+(transfer?900:follow||mixed?60:90),'开始计时')+
+   (withFollow&&!follow?btn('follow','我答完了，看追问 →','primary'):btn('show','我已作答，核对答案','primary'))+
+   btn('peek','先看参考')+'</div>'
+ }else{
+  html+='<div class="answer"><b>'+(transfer?'验收要点':'参考回答')+'</b><p>'+a+'</p>'+(withFollow?'<b>追问核对</b><p>'+b+'</p>':'')+'</div>'
+  if(mixed){
+    html+='<div class="rubric">混抽只考主问，记录与整题自评分开。</div><div class="btns">'+btn('recall0','没讲清')+btn('recall1','讲清了','',assisted?'disabled':'')+'</div>'
+  }else{
+    html+='<div class="rubric">'+(assisted?'本轮先看了参考。重新试讲后可以再评独立完成。':'核对结论、证据和适用条件，再给本轮自评。')+'</div><div class="btns" id="score">'+
+     [1,2,3].map(v=>btn('rate'+v,keys[v],v===score(id)?'chosen':'',assisted&&v===3?'disabled':'')).join('')+'</div>'
+  }
+ }
+ html+='<div class="btns">'+btn('retry','重新试讲')+'<div class="flex"></div>'
+ if(transfer)html+=btn('endstage',db.stage<5?'下一阶段 →':'六题混抽 →','primary')
+ else html+= (n?btn('prev','上一题'):'')+btn('next',n<total-1?'下一题 →':batch?'结束本轮':'换题实战 →','primary')
+ return html+'</div></div>'
+}
+function linkSources(){
+ if(location.protocol==='file:')return
+ for(const a of document.querySelectorAll('.links a, #manual a')){
+  const file=a.getAttribute('href')
+  if(file.startsWith('../../')||file.startsWith('../scripts/')){
+   const info=document.createElement('p')
+   info.textContent=a.textContent+' · 本地文件 '+file.slice(3)
+   a.replaceWith(info)
+  }else if(file.startsWith('../02_agents/')){
+   const page=file.match(/lessons\/(\d\d)/)?.[1]||'00'
+   a.href='index.html#page=enterprise-'+page+'&source='+encodeURIComponent(file.slice(3))
+  }
+ }
+}
+function render(){
+ const i=db.stage,s=parts[i],isCase=!batch&&db.view===0
+ summary()
+ $('head').innerHTML=batch?'<div class="eyebrow">全日复盘　/　'+batch.ids.length+' 题</div><h2>'+(batch.kind==='mixed'?'六题混抽':'重练薄弱题')+'</h2><p>'+(batch.kind==='mixed'?'每阶段抽一题，每题用 60 秒讲主问，其余 4 分钟用于核对和复盘。':'按最近一次整题自评筛选。答对后下轮会移出重练清单。')+'</p>':
+ '<div class="eyebrow">阶段 '+num(i+1)+' / 06　 ·　'+s.time+'</div><h2>'+s.title+'</h2><p>'+s.goal+'</p>'
+ $('tabs').innerHTML=batch?btn('exit','← 返回学习')+btn('reroll',batch.kind==='mixed'?'重新抽题':'刷新待练题'):
+ ['案例拆解','十道口述','换题实战'].map((t,v)=>btn('view'+v,t,'','aria-pressed="'+(v===db.view)+'"')).join('')
+ $('body').innerHTML=isCase?timeline(s):question(s)
+ if($('notes')){
+   const id=current()
+   $('notes').value=db.notes[id]||''
+   $('notes').oninput=e=>{db.notes[id]=e.target.value;save()}
+ }
+ $('foot').innerHTML=batch?'':(isCase?'<div class="footrow"><small>回想 10 分 → 案例 15 分 → 口述 40 分 → 换题 15 分 → 复盘 10 分</small></div>':'')+
+  '<div class="footrow rest">'+(s.rest?'<span>课后休息　'+s.rest+'　'+(s.meal||'')+'</span>'+btn('time1800','休息 30 分钟'):'<span>19:50–20:00　每阶段抽一题，最后核对遗漏</span>'+btn('mixed','开始混抽'))+'</div>'+
+  '<details class="links"><summary>原课与资料</summary><a href="../'+s.source+'">本地源码</a><a href="interview.html#'+s.more+'">原题深读</a>'+
+  refs.filter(([n])=>n===i).map(([,t,url])=>'<a rel="noreferrer" href="'+url+'">'+t+'</a>').join('')+
+  '<p>'+note+'</p>'+(i===4?'<pre>cd ../knock-agents\npython3 -B lab/orders.py\npython3 -B lab/refunds.py</pre>':'')+'</details>'
+ linkSources()
+}
+function begin(kind){
+ const ids=kind==='mixed'?parts.map((_,i)=>10*i+Math.floor(Math.random()*10)):wrong()
+ if(!ids.length){notify('暂时没有待练题');return go(db.stage,db.view,db.index)}
+ batch={ids,kind,answers:{}};pos=0;startView()
+}
+function choose(n){
+ if(batch)pos=n
+ else {db.index=n;save()}
+ startView()
+}
+function openHelp(){
+ $('manual').innerHTML=schedule.map(([m,t,d])=>'<p><b>'+m+' 分钟 · '+t+'</b>　'+d+'</p>').join('')+
+ '<p>'+talk+'</p><p class="answer">'+sample+'</p><details><summary>陌生题怎么答 · 五种问法</summary>'+patterns.map(([t,a])=>'<p><b>'+t+'</b>　'+a+'</p>').join('')+'</details><p>'+marks+'</p><p>'+note+'</p><p><a href="agent-day.md">文字讲义</a>　<a href="../../knock-skills/skills/learning/knock-teach/SKILL.md">带练方法</a></p>'
+ linkSources()
+ $('help').showModal()
+}
+$('guide').onclick=openHelp
+$('mixed').onclick=()=>begin('mixed')
+$('again').onclick=()=>begin('again')
+function advance(){
+ if(batch){
+  if(pos<batch.ids.length-1)return choose(pos+1)
+  const recalled=batch.ids.filter(id=>batch.answers[id]===1).length
+  notify(batch.kind==='mixed'?'混抽已结束，本轮独立讲清 '+recalled+' / 6':'本轮结束，剩余 '+wrong().length+' 道待练')
+  go(db.stage,db.view,db.index)
+ }else if(db.index<9)choose(db.index+1)
+ else go(db.stage,2)
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-op]')
+ if(!el)return
+ const [,op,arg]=el.dataset.op.match(/^([a-z]+)(\d*)$/), n=Number(arg)
+ if(op==='stage')go(n,0)
+ if(op==='view')go(db.stage,n,n===1&&db.view===1?db.index:0)
+ if(op==='pick')choose(n)
+ if(op==='mixed')begin('mixed')
+ if(op==='help')openHelp()
+ if(op==='exit')go(db.stage,db.view,db.index)
+ if(op==='reroll')begin(batch.kind)
+ if(op==='endstage')db.stage<5?go(db.stage+1,0):begin('mixed')
+ if(op==='time')startTime(n)
+ if(op==='next')advance()
+ if(op==='prev')choose((batch?pos:db.index)-1)
+ if(op==='retry')startView()
+ if(['follow','peek','show'].includes(op)){
+   const draft=$('draft').open
+   follow=true;assisted=op==='peek';shown=op!=='follow'
+   render()
+   $('draft').open=draft
+   const target=document.querySelector(shown?'.answer':'.follow')
+   target.tabIndex=-1;target.focus({preventScroll:true})
+   target.scrollIntoView({block:'nearest'})
+ }
+ if(op==='rate'){
+  if(!shown||n===3&&assisted)return
+  db.scores[current()]=n;save();summary()
+  $('last').textContent='本次自评　'+keys[n]
+  document.querySelectorAll('#score button').forEach(b=>b.classList.toggle('chosen',b===el))
+  if($('body').querySelector('.dots'))$('body').querySelector('.dots').outerHTML=dots(batch?batch.ids:pick(all,db.stage).map(t=>t.id),batch?pos:db.index)
+  notify('已记录 · '+keys[n])
+ }
+ if(op==='recall'){
+  if(!shown||assisted&&n===1)return
+  db.recall??={};db.recall[current()]=n;batch.answers[current()]=n;save()
+  advance()
+ }
+})
+$('export').onclick=()=>{
+ const lines=['# Agent 开发一日冲刺 · 自评记录',new Date().toLocaleString('zh-CN'),marks]
+ parts.forEach((s,i)=>{
+  lines.push('## '+s.title+' · 独立讲清 '+status(i)+'/10',s.goal)
+  for(const {q,id} of pick(all,i)){
+   const mixed=db.recall?.[id]
+   lines.push(num(id+1)+' '+q[0]+'　'+keys[score(id)]+(mixed===undefined?'':'　最近混抽 '+(mixed?'讲清了':'没讲清'))+'\n\n追问　'+q[2]+(db.notes[id]?'\n\n笔记　'+db.notes[id]:''))
+  }
+  lines.push('换题　'+s.test+'\n\n'+keys[score('t'+i)]+'　'+(db.notes['t'+i]||''))
+ })
+ lines.push('接下来重练　'+(wrong().map(id=>num(id+1)).join('、')||'暂未标记')+'。先独立重讲，再核对结论和依据。')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/markdown;charset=utf-8'}))
+ link.download='agent-day-review.md';link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+let seconds=90,deadline=0
+function tick(){
+ if(deadline){
+  seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000))
+  if(!seconds){
+   deadline=0
+   notify('计时结束')
+   $('tickHint').textContent=Number($('duration').value)===1800?'休息结束，准备继续':'时间到，核对作答和证据'
+  }
+ }
+ $('clock').textContent=num(Math.floor(seconds/60))+':'+num(seconds%60)
+ $('clock').classList.toggle('done',seconds===0)
+ $('start').textContent=deadline?'暂停':seconds>0&&seconds<Number($('duration').value)?'继续':'开始'
+}
+function resetTime(){
+ seconds=Number($('duration').value);deadline=0
+ $('tickHint').textContent='到时自行核对，计时不影响评分'
+ tick()
+}
+function startTime(n){
+ $('duration').value=String(n);resetTime()
+ deadline=Date.now()+seconds*1000;tick()
+ notify($('duration').selectedOptions[0].textContent+' · 已开始')
+}
+$('start').onclick=()=>{
+ if(deadline){tick();deadline=0}
+ else{if(!seconds)resetTime();deadline=Date.now()+seconds*1000}
+ tick()
+}
+$('duration').onchange=resetTime
+$('reset').onclick=resetTime
+setInterval(()=>{if(deadline)tick()},200)
+render()
+
+</script>
+</body>
+</html>

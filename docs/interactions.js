@@ -1,9 +1,10 @@
 const conceptCard=$('#concept-actions');
 let hoverTimer, hideConceptTimer, conceptTerm='', conceptOrigin=null;
 const conceptDestinations = [
+  [/库存|采购|报价|审批条款|专家协作/,'enterprise'],
   [/skill|操作说明|操作手册/i,'skills'],[/javascript|json|promise|函数/i,'javascript'],[/prompt|提示词|上下文|token|模型|消息/i,'prompt'],
   [/工具|agent|智能体|循环|停止/i,'agent-loop'],[/rag|检索|搜索|向量|依据/i,'retrieval'],[/mcp|协议/i,'mcp'],[/编排|状态|审核|分支|协作/i,'advanced'],
-  [/langchain|langgraph/i,'langchain'],[/claude/i,'claude'],[/手写|从零|中间件|minillm/i,'scratch'],[/配置|凭证|nvm|node\.js|api key/i,'start'],
+  [/langchain|langgraph/i,'langchain'],[/claude/i,'claude'],[/漫剧|分镜|出片|ffmpeg|子图|审核令牌/i,'comic'],[/手写|从零|中间件|minillm/i,'scratch'],[/配置|凭证|nvm|node\.js|api key/i,'start'],
 ];
 function hideConceptCard(restore=false) {
   clearTimeout(hoverTimer);clearTimeout(hideConceptTimer);conceptCard.hidden=true;

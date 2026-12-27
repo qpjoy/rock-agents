@@ -1,0 +1,14 @@
+/data/
+node_modules/
+.env
+.env.*
+!.env.example
+*.env
+*.env.local
+*.key
+*.pem
+server.crt
+login.txt
+weather-client.tar.gz
+langfuse-weather.tar.gz
+*.log

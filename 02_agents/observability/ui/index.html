@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>带伞吗？ · Agent 观测实验</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script></head>
+<body>
+<header><div class="nav">
+  <div class="logo"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#143b40"/><path d="M6 17Q16 -2 26 17Q21 14 16 17Q11 14 6 17" fill="#f9cd6b"/><path d="M16 8V6M16 16V23Q14 27 11 23" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Rock Agents <span>/</span> <small>观测实验</small></div>
+  <a href="/project/weather-lab/traces" target="_blank" rel="noopener" id="console">Langfuse 控制台 ↗</a>
+</div></header>
+<main>
+  <div class="intro">
+    <div><p class="kicker">01 &nbsp; / &nbsp; 天气助手</p>
+      <h1>出门，要带伞吗？</h1>
+      <p>换一个条件，看看答案和调用记录发生了什么变化。</p>
+    </div>
+    <svg class="sky" viewBox="0 0 330 126" aria-hidden="true">
+      <circle cx="177" cy="51" r="37" fill="#ffcb60"/>
+      <path d="M3 113 Q83 13 187 110L200 118H3Z" fill="#accebe"/>
+      <path d="M93 118 Q191 40 305 118Z" fill="#307968"/>
+      <path d="M202 50a20 20 0 0 1 24-18a28 28 0 0 1 55 4a17 17 0 0 1 8 33h-84a10 10 0 0 1-3-19" fill="#d5e8ee" stroke="#34646f" stroke-width="2"/>
+      <path d="M218 78l-5 9m22-9l-5 9m22-9l-5 9m22-9l-5 9m22-9l-5 9M85 32q9-5 15 3q3-9 12-8m-55 17q8-5 12 2q4-8 10-6" fill="none" stroke="#32646a" stroke-linecap="round" stroke-width="2.4"/>
+    </svg>
+  </div>
+  <div class="grid">
+    <section>
+      <h2>试一次查询</h2>
+      <form id="params" autocomplete="off">
+      <div class="two">
+        <label>城市<select name="city"><option>杭州</option><option>上海</option><option>北京</option><option>广州</option><option>成都</option><option>深圳</option></select></label>
+        <label>日期<select name="day"><option>明天</option><option>今天</option></select></label>
+      </div>
+      <fieldset><legend>查询场景</legend>
+        <div class="chips">
+        <label><input type="radio" name="id" value="normal" checked><span>正常</span></label>
+        <label><input type="radio" name="id" value="slow"><span>慢接口</span></label>
+        <label><input type="radio" name="id" value="timeout"><span>超时</span></label>
+        <label><input type="radio" name="id" value="wrong-day"><span>日期错位</span></label>
+        <label><input type="radio" name="id" value="online"><span>联网预报</span></label>
+        </div>
+        <p id="tip"></p>
+      </fieldset>
+      <div id="version" hidden><label>选择日期的方式<select name="version"><option value="v1">原版 · 直接取第一条</option><option value="v2">修复版 · 按日期查找</option></select></label></div>
+      <fieldset class="models" aria-describedby="model-note">
+        <legend>生成建议</legend>
+        <div class="chips">
+          <label><input type="radio" name="mode" value="mock" checked><span>模拟模型</span></label>
+          <label><input type="radio" name="mode" value="live" id="live" disabled><span>真实模型</span></label>
+        </div>
+        <p id="model-note" aria-live="polite">正在读取模型配置…</p>
+      </fieldset>
+      <button id="submit" type="submit">发起查询</button>
+      </form>
+      <div id="answer" role="status" aria-live="polite">
+        <b id="reply">等待第一次查询</b><p id="reason">先跑一次正常查询，再体验故障。</p>
+      </div>
+      <button type="button" id="fix" hidden>用修复版重跑同一道题 →</button>
+    </section>
+    <section id="trace">
+      <div class="title"><h2>调用记录</h2><span id="status" role="status">等待运行</span></div>
+      <p class="sub" id="summary">每个步骤都能展开查看输入和输出。</p>
+      <p id="usage" hidden></p>
+      <div id="steps"><div class="empty">
+        <div>城市定位 <i>→</i> 天气接口 <i>→</i> 选择日期</div>
+        <div>生成建议 <i>→</i> 核对结果</div>
+        <p>请求完成后，这里会显示实际耗时。</p>
+      </div></div>
+      <div id="receipt" hidden>
+        <code id="traceId"></code>
+        <div class="links"><a id="link" target="_blank" rel="noopener">打开这条 Trace ↗</a><a id="session" target="_blank" rel="noopener">会话 ↗</a></div>
+      </div>
+    </section>
+  </div>
+  <section id="recent" hidden><h2>本页对照</h2><div id="history"></div></section>
+  <footer>天气数据与模型可分别选择。联网预报用城市坐标查询 <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>。真实模式会把城市、日期和选中的预报发给模型服务。降雨概率达到 50% 时建议带伞。</footer>
+</main></body></html>
