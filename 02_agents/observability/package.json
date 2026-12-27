@@ -8,6 +8,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "lab": "node lab.js",
+    "lesson": "node stack.js --lesson",
     "stack": "node stack.js",
     "bundle": "node bundle.js"
   },

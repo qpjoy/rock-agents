@@ -48,6 +48,8 @@ services:
   gateway:
     image: nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     restart: unless-stopped
+    labels:
+      rock.weather.nginx: ${ROCK_GATEWAY_CONFIG:-manual}
     ports: ["${ROCK_BIND:?}:${ROCK_PORT:?}:${ROCK_INNER_PORT:?}"]
     environment:
       ROCK_SITE: ${ROCK_URL:?}

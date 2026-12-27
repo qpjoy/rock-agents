@@ -2,7 +2,7 @@
 
 先选杭州和明天。教学预报里今天降雨概率 10%，明天 85%。同一个问题，助手有时回答“建议带伞”，有时却说“可以不带伞”。把两条调用记录放在一起，找到它第一次读错日期的位置，再改一处验证。
 
-**自己部署服务器**请打开[单机部署手册](SERVER.md)。一台服务器、一个 IP 端口。登录控制台和在另一台电脑用 SDK 直连上报都走这个地址。推荐先跑固定样本，确认数据进入平台，再选择联网预报。
+**自己部署服务器**请打开[单机部署手册](SERVER.md)。已用压缩包部署的服务器可在新克隆的仓库运行一次 `bash deploy.sh migrate /旧版解压目录`，后续本地推送、服务器 `git pull --ff-only` 即可自动构建和验证。登录控制台和用 SDK 直连上报共用一个 IP 和端口。
 
 ## 三条使用路线
 
@@ -15,7 +15,7 @@
 从仓库根目录启动本机服务或重新生成服务器包。
 
 ```bash
-npm run lesson -- observe 02 up 127.0.0.1
+bash deploy.sh up 127.0.0.1
 npm --prefix 02_agents/observability run bundle
 ```
 
@@ -47,7 +47,7 @@ npm --prefix 02_agents/observability test
 
 ## 网页切换真实模型
 
-仓库里的天气页复用根目录 `.env` 的 BASE_URL、MODEL_NAME、API_KEY，接口需兼容 Chat Completions。若子项目有自己的 `.env`，部署脚本优先用它。独立服务器使用解压目录下的 `.env`，见[配置手册](SERVER.md)。修改后从仓库根目录运行 `npm run lesson -- observe 02 reload`，再刷新[天气页](http://127.0.0.1:18080/weather/)。
+仓库里的天气页复用根目录 `.env` 的 BASE_URL、MODEL_NAME、API_KEY，接口需兼容 Chat Completions。若子项目有自己的 `.env`，部署脚本优先用它。独立服务器使用解压目录下的 `.env`，见[配置手册](SERVER.md)。在仓库根目录或独立包解压目录运行 `bash deploy.sh info` 确认配置路径。修改后统一运行 `bash deploy.sh reload`，再刷新对应的天气页。
 
 默认模拟，手动选择真实模型并提交才会请求模型服务，可能计费。设置 `WEATHER_LIVE_ENABLED=false` 可关闭真实调用。天气页上“联网预报”开关单独控制 Open-Meteo 查询。两种模型都会上报到本机部署的 Langfuse，生成步骤分别记录教学用量与模型返回的用量。
 

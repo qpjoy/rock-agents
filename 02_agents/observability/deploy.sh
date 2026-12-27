@@ -17,6 +17,7 @@ shift || true
 
 usage() {
   cat <<'HELP'
+天气助手和 Langfuse 共用一个 Compose 项目。完整仓库和服务器部署包使用相同命令。
 bash deploy.sh up 192.168.1.20              # HTTPS，默认 18080
 bash deploy.sh up 192.168.1.20 18080 --lan  # 仅可信内网，显式使用 HTTP
 bash deploy.sh up 127.0.0.1                  # 本机练习
@@ -33,6 +34,9 @@ compose() {
   # Compose 负责读取 dotenv 文件，只将四个模型字段传给 weather，不执行 .env。
   local args=(-p "$project")
   if [[ -f "$model_file" ]]; then args+=(--env-file "$model_file"); fi
+  # Git 更新单文件挂载时可能替换 inode，用内容变化通知 Compose 重建网关。
+  export ROCK_GATEWAY_CONFIG
+  ROCK_GATEWAY_CONFIG=$(cksum < nginx.conf)
   docker compose "${args[@]}" --env-file "$settings" -f compose.yaml "$@"
 }
 read_value() { sed -n "s/^$1=//p" "$settings"; }
@@ -90,8 +94,17 @@ configure() {
 info() {
   echo "Langfuse   $url"
   echo "天气实验   $url/weather/"
-  echo "模型配置   $model_file    改动后执行 bash deploy.sh reload"
-  echo "在服务器查看登录信息   cat $dir/login.txt"
+  echo "模型配置   $(cd "$(dirname "$model_file")" && pwd)/.env    改动后执行 bash deploy.sh reload"
+  printf '查看登录信息   cat %q\n' "$PWD/$dir/login.txt"
+  if [[ $action == info && -f $dir/deployed-revision && -d ../../.git ]]; then
+    local deployed current
+    deployed=$(cat "$dir/deployed-revision")
+    current=$(git rev-parse HEAD)
+    echo "当前代码   ${current:0:12}    上次 Git 部署验收   ${deployed:0:12}"
+    if [[ $current != "$deployed" ]]; then
+      echo "版本不同，检查日志后可用 bash deploy.sh git-enable 重新部署并启用自动更新。"
+    fi
+  fi
   if [[ $url == https:* ]]; then
     echo "教学用自签名证书。浏览器访问前核对指纹，客户端包自带证书。"
     openssl x509 -in "$dir/tls/server.crt" -noout -fingerprint -sha256

@@ -13,7 +13,7 @@
     "site": "npm run site:build && node scripts/serve-site.js",
     "site:build": "node scripts/build-site.js",
     "validate": "node scripts/validate-learning.js",
-    "test": "node --test scripts/learning.test.js scripts/site.test.js scripts/assistant.test.js scripts/day-coach.test.js scripts/progress.test.js scripts/case-studies.test.js scripts/lab.test.js scripts/enterprise.test.js scripts/enterprise-api.test.js scripts/stock.test.js"
+    "test": "node --test scripts/learning.test.js scripts/site.test.js scripts/assistant.test.js scripts/day-coach.test.js scripts/progress.test.js scripts/case-studies.test.js scripts/lab.test.js scripts/enterprise.test.js scripts/enterprise-api.test.js scripts/stock.test.js scripts/weather-git.test.js"
   },
   "keywords": [
     "agent",

@@ -142,6 +142,17 @@ test("镜像锁定，只有单入口网关发布一个端口", () => {
   assert.doesNotMatch(yaml,/:5432:5432|:6379:6379|:8123:8123/);
 });
 
+test("独立部署包的 npm 课程命令和 Bash 使用同一份部署脚本", () => {
+  const run = (command, args) => spawnSync(command, args, {cwd:root,encoding:"utf8"});
+  const direct = run("bash", ["deploy.sh","help"]);
+  const lesson = run("npm", ["--silent","run","lesson","--","observe","02","help"]);
+  assert.equal(direct.status,0);
+  assert.equal(lesson.status,0,lesson.stderr);
+  assert.equal(lesson.stdout,direct.stdout);
+  assert.match(lesson.stdout,/bash deploy\.sh reload/);
+  assert.equal(run("node", ["stack.js","--lesson","observe","03","help"]).status,1);
+});
+
 test("只允许选定城市和场景，拒绝任意上游地址", async ()=>{
   await assert.rejects(collect(runtime,["normal"],["v2"],{city:"https://example.org"}),/无效/);
   await assert.rejects(collect(runtime,["other"],["v2"]),/无效/);
